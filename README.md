@@ -1,6 +1,6 @@
 # avm — Any Version Manager
 
-Manage Node.js, Java and Android SDK versions per project, with aliases and
+Manage Node.js, Java, Python and Android SDK versions per project, with aliases and
 environment variables. Built in Rust for macOS, Linux and Windows.
 
 **[Website & documentation](https://getavm.dev/)** ·

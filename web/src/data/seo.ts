@@ -5,8 +5,8 @@ import { FEATURE_GUIDES } from './featureGuides';
 import { SEO_GUIDES } from './seoGuides';
 
 export const SITE = 'https://getavm.dev';
-export const HOME_TITLE = 'AVM: Any Version Manager for Node.js, Java and Android';
-export const HOME_DESC = 'AVM manages Node.js, Java and Android SDK versions per project, with aliases, environment variables and lockfiles. Open source for macOS, Linux and Windows.';
+export const HOME_TITLE = 'AVM: Any Version Manager for Node.js, Java, Python and Android';
+export const HOME_DESC = 'AVM manages Node.js, Java, Python and Android SDK versions per project, with aliases, environment variables and lockfiles. Open source for macOS, Linux and Windows.';
 
 export interface PageSeo {
   path: string;
@@ -22,11 +22,11 @@ const docs = ASDF_SIDEBAR_CONFIG.flatMap((g) => g.items.filter((i) => !i.externa
 
 export const SEO_PAGES: PageSeo[] = [
   { path: '/', title: HOME_TITLE, description: HOME_DESC, inSitemap: true },
-  { path: '/marketplace', title: 'AVM plugins: Node.js, Java and Android SDK', description: 'Official AVM plugins for Node.js, Java (Temurin OpenJDK) and the Android SDK. Each lists supported platforms, lockfile support and its install command.', inSitemap: true },
+  { path: '/marketplace', title: 'AVM plugins: Node.js, Java, Python and Android SDK', description: 'Official AVM plugins for Node.js, Java (Temurin OpenJDK), Python (CPython) and the Android SDK. Each lists supported platforms, lockfile support and its install command.', inSitemap: true },
   { path: '/changelog', title: 'AVM changelog and release notes', description: 'What changed in each AVM release: new commands, plugin updates and fixes.', inSitemap: true },
   ...docs.map(({ id, text, link }) => {
     const guide = FEATURE_GUIDES[id];
-    return { path: link, title: `${guide?.title ?? text} | AVM docs`, description: clip(guide?.intro ?? `${text}: AVM documentation for managing Node.js, Java and Android SDK versions per project.`), inSitemap: true };
+    return { path: link, title: `${guide?.title ?? text} | AVM docs`, description: clip(guide?.intro ?? `${text}: AVM documentation for managing Node.js, Java, Python and Android SDK versions per project.`), inSitemap: true };
   }),
   ...registry.plugins.map((p) => ({ path: `/marketplace/${p.name}`, title: `${p.section_label} version manager plugin for AVM`, description: clip(`${p.description}. Install with avm plugin install ${p.name}.`), inSitemap: true })),
   ...SEO_GUIDES.map((g) => ({ path: `/guides/${g.slug}`, title: g.title, description: g.description, inSitemap: true })),
@@ -62,7 +62,7 @@ export const pageMeta = (path: string) => {
     { property: 'og:description', content: page.description },
     { property: 'og:url', content: url },
     { property: 'og:image', content: `${SITE}/og.png` },
-    { property: 'og:image:alt', content: 'AVM, Any Version Manager for Node.js, Java and Android' },
+    { property: 'og:image:alt', content: 'AVM, Any Version Manager for Node.js, Java, Python and Android' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: page.title },
     { name: 'twitter:description', content: page.description },

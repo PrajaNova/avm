@@ -66,7 +66,7 @@ export const CLI_COMMANDS: CliCommand[] = [
     command: 'avm plugin lock',
     args: '[--platform linux_amd64,darwin_arm64,windows_amd64]',
     category: 'Core',
-    description: 'Locks project selections, excluding personal global pins, with exact versions, plugin identities and per-platform SHA-256 checksums. Requires updated native Node or Java plugins; Android and asdf support unlocked installs only.',
+    description: 'Locks project selections, excluding personal global pins, with exact versions, plugin identities and per-platform SHA-256 checksums. Requires updated native Node, Java or Python plugins; Android and asdf support unlocked installs only.',
     example: 'avm plugin lock --platform linux_amd64,darwin_arm64'
   },
   {
@@ -92,10 +92,10 @@ $env:JAVA_HOME = 'C:\\Users\\dev\\.avm\\tools\\java\\openjdk-17.0.13+11'`
     command: 'avm plugin install',
     args: '<name | owner/repo | git-url | path>',
     category: 'Plugins',
-    description: "Installs a plugin's compiled release for your platform from GitHub releases (a first-party name, or owner/repo), after verifying its sha256 against the release's checksums.txt. A mismatch aborts with nothing installed. Run it again to update. Also `avm -p install`. Legacy asdf plugins use the compatibility adapter.",
+    description: "Installs a plugin's compiled release for your platform from GitHub releases (a first-party name, or any owner/repo or github.com URL that publishes avm-plugin-<name> release assets), after verifying its sha256 against the release's checksums.txt. A mismatch aborts with nothing installed. Run it again to update. Also `avm -p install`. Legacy asdf plugins use the compatibility adapter.",
     example: 'avm plugin install node',
-    outputExample: `Fetching 'node' from PrajaNova/avm-plugin-node...
-✓ Installed node v0.2.0`
+    outputExample: `Fetching 'node' from PrajaNova/avm...
+✓ Installed node v0.3.4`
   },
   {
     command: 'avm plugin list',
@@ -124,7 +124,7 @@ node  22.14.0  local  ./.avm.json  20.11.1  22.14.0*`
   {
     command: 'avm <plugin> versions',
     category: 'Versions',
-    description: 'Lists installable upstream versions for a plugin (e.g. node, java, android).',
+    description: 'Lists installable upstream versions for a plugin (e.g. node, java, python, android).',
     example: 'avm node versions'
   },
   {

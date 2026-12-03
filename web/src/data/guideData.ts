@@ -53,7 +53,7 @@ export const COMPARISONS: ComparisonItem[] = [
   },
   {
     feature: 'Lockfile',
-    avm: '.avm.lock for Node/Java; exact versions, archive SHA-256 and frozen installs',
+    avm: '.avm.lock for Node/Java/Python; exact versions, archive SHA-256 and frozen installs',
     asdf: 'No',
     vfox: 'Not documented',
     mise: 'mise.lock (opt-in)',

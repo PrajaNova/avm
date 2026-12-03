@@ -4,8 +4,8 @@ import { Search, Package, Copy } from 'lucide-react';
 import { Platforms } from './OsIcons';
 import { registry } from '../data/registry';
 
-// Node and Java support .avm.lock frozen installs; Android and asdf plugins do not yet.
-const LOCKABLE = new Set(['node', 'java']);
+// Node, Java and Python support .avm.lock frozen installs; Android and asdf plugins do not yet.
+const LOCKABLE = new Set(['node', 'java', 'python']);
 
 interface MarketplaceProps {
   onCopy: (text: string) => void;

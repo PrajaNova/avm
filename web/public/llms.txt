@@ -1,6 +1,6 @@
 # AVM (Any Version Manager)
 
-> AVM manages Node.js, Java (Temurin OpenJDK) and Android SDK versions per project, with aliases, environment variables and checksum-verified lockfiles. Open source (MIT) for macOS, Linux and Windows.
+> AVM manages Node.js, Java (Temurin OpenJDK), Python (CPython) and Android SDK versions per project, with aliases, environment variables and checksum-verified lockfiles. Open source (MIT) for macOS, Linux and Windows.
 
 ## Docs
 - [Introduction](https://getavm.dev/docs/guide/introduction): what AVM is and why
@@ -17,7 +17,7 @@
 - [Manage multiple Java versions](https://getavm.dev/guides/manage-java-versions)
 
 ## Plugins
-- [Plugin marketplace](https://getavm.dev/marketplace): Node.js, Java and Android SDK plugins
+- [Plugin marketplace](https://getavm.dev/marketplace): Node.js, Java, Python and Android SDK plugins
 
 ## Source
 - [GitHub](https://github.com/PrajaNova/avm)

@@ -7,10 +7,12 @@ The format follows Keep a Changelog style, and releases use semantic versioning.
 ## [Unreleased]
 
 ### Added
+- Python plugin (`avm plugin install python`): relocatable CPython builds from python-build-standalone, `.python-version` pins, and checksum-verified `.avm.lock` installs.
+- `avm plugin install owner/repo` (or a `https://github.com/owner/repo` URL) installs any third-party plugin from its GitHub release, verified against the release's `checksums.txt`; `avm plugin search` also lists GitHub repos tagged `avm-plugin`.
 - GitHub Action (`PrajaNova/avm/action`) and `scripts/ci-setup.sh` for any CI: install avm and plugins, use `.avm.lock` when present (`--frozen`), cache tools and plugins, and export PATH and env. Documented in `docs/ops/CI.md` and the website's Lockfiles & CI page.
 
 ### Changed
-- **Breaking:** `avm plugin install <name>` and `avm plugin search` read a plugin registry, `marketplace/registry.json`, now a plain map `{ "<name>": { "repo", "desc", "tags" } }` (override the location with `AVM_REGISTRY_URL`). The binary still comes from that repo's release: the newest `avm-plugin-<name>-v*` release, else its latest. Older CLIs read the previous registry shape and cannot install by name against this file.
+- `avm plugin install <name>` and `avm plugin search` read the plugin registry, `registry.json` at the repo root (`{ schema_version, plugins: [{ name, description, section_label, repo }] }`; override with `AVM_REGISTRY_URL`). The binary comes from that repo's GitHub release: the newest `avm-plugin-<name>-v*` release, else its latest. `marketplace/registry.json` stays as a frozen copy with `release_tag` pins for older CLIs.
 - **Breaking:** alias management lives only under `avm alias` (short form `avm -al`): `avm alias add|remove|list`. The top-level `avm add`, `avm remove` and their shortcuts `aa`/`rm` are gone, so `avm <name>` always runs the alias `<name>`. Plugin commands stay under `avm plugin` / `avm -p`.
 - **Breaking:** the top-level `avm list` / `avm ls` is gone. Use `avm alias list` (`avm -al list`), `avm env list`, and the new `avm plugin list` (`avm -p list`), which shows tools with their active and installed versions plus plugin aliases.
 - Downloads and archive extraction show a spinner on a terminal (stderr only; hidden in CI and pipes).

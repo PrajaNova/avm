@@ -10,7 +10,7 @@
     },
     {
       "name": "java",
-      "description": "OpenJDK (Eclipse Temurin, via the foojay Disco API) — versions, install, JAVA_HOME",
+      "description": "Java JDKs from every distribution on the foojay Disco API (Temurin, Zulu, Corretto, ...) — versions, install, JAVA_HOME",
       "section_label": "OpenJDK",
       "repo": "PrajaNova/avm",
       "release_tag": "avm-plugin-java-v0.3.2"

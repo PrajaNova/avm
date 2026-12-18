@@ -132,9 +132,9 @@ Section 'java: global 17, local 21, JAVA_HOME'
 Install-TestPlugin java
 avm java install 17 -g
 Push-Location $P; avm java install 21; Pop-Location
-Check 'outside: managed java 17' { ((Out { java -version }) -match 'version "17') -and ((Out { avm-bin env --shell pwsh }) -match 'JAVA_HOME = .*\\.avm\\tools\\java\\openjdk-17') }
-Check 'project: managed java 21' { Push-Location $P; try { ((Out { java -version }) -match 'version "21') -and ((Out { avm-bin env --shell pwsh }) -match 'JAVA_HOME = .*openjdk-21') } finally { Pop-Location } }
-Check 'java 21 JDK installed under ~/.avm' { @(Get-ChildItem "$tools\java\openjdk-21*\bin\java.exe" -ErrorAction SilentlyContinue).Count -gt 0 }
+Check 'outside: managed java 17' { ((Out { java -version }) -match 'version "17') -and ((Out { avm-bin env --shell pwsh }) -match 'JAVA_HOME = .*\\.avm\\tools\\java\\temurin-17') }
+Check 'project: managed java 21' { Push-Location $P; try { ((Out { java -version }) -match 'version "21') -and ((Out { avm-bin env --shell pwsh }) -match 'JAVA_HOME = .*temurin-21') } finally { Pop-Location } }
+Check 'java 21 JDK installed under ~/.avm' { @(Get-ChildItem "$tools\java\temurin-21*\bin\java.exe" -ErrorAction SilentlyContinue).Count -gt 0 }
 
 Section 'android: install, ANDROID_HOME, adb'
 Install-TestPlugin android

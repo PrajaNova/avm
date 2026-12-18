@@ -26,6 +26,9 @@ function getPlatform() {
   else if (arch === 'arm64') archName = 'arm64';
   else throw new Error(`Unsupported architecture: ${arch}`);
 
+  // macOS builds are Apple Silicon only.
+  if (osName === 'darwin' && archName === 'amd64') throw new Error('Intel Macs are not supported; avm needs Apple Silicon (arm64)');
+
   return { osName, archName };
 }
 

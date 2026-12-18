@@ -178,7 +178,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
                 <div>
                   <h2 className="text-xl font-bold text-ink mb-1">1. Install avm CLI</h2>
                   <p className="text-xs sm:text-sm text-secondary">
-                    Select your installation target (macOS Apple Silicon or Intel, Linux x86_64 or arm64, Windows x64):
+                    Select your installation target (macOS Apple Silicon, Linux x86_64 or arm64, Windows x64):
                   </p>
                 </div>
                 <TerminalInstallBox onCopy={onCopy} />
@@ -521,7 +521,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                 <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
                   <h4 className="font-bold text-ink text-sm">Supported Operating Systems</h4>
                   <ul className="space-y-1 text-secondary font-mono text-xs">
-                    <li>&bull; macOS (Apple Silicon arm64, Intel x86_64)</li>
+                    <li>&bull; macOS (Apple Silicon arm64; Intel Macs are not supported)</li>
                     <li>&bull; Linux (x86_64, aarch64; glibc)</li>
                     <li>&bull; Windows x64 with PowerShell, cmd.exe forwarding and native plugins</li>
                   </ul>

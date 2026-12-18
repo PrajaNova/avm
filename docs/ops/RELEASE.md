@@ -14,7 +14,7 @@ publishes anything; CI (tests) is the only workflow that runs on its own.
    - CLI: `gh workflow run avm-release.yml -R PrajaNova/avm -f version=0.4.0`
 3. The workflow checks that the version matches `package.json`, that the
    CHANGELOG has it, and that the tag doesn't already exist. It then:
-   - builds linux amd64/arm64, macOS arm64/Intel and Windows, and
+   - builds linux amd64/arm64, macOS arm64 (Apple Silicon only) and Windows, and
      smoke-tests each binary,
    - creates the `v<version>` tag and GitHub release with `checksums.txt`
      and build provenance attestations,
@@ -54,7 +54,7 @@ case included.
    install the `release_tag` pinned in the frozen `marketplace/registry.json`; bump it
    there only if you still need those older clients to pick up the new plugin.)
 
-The workspace workflow builds linux amd64/arm64, macOS arm64/Intel and
+The workspace workflow builds linux amd64/arm64, macOS arm64 (no Intel) and
 Windows, with checksums and attestations. Plugin releases have namespaced
 tags and are marked as GitHub prereleases to keep `/releases/latest`
 pointing to the CLI. `avm plugin install <name>` looks the name up in

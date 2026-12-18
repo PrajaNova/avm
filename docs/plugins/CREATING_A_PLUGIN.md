@@ -158,8 +158,8 @@ doesn't distinguish "installed by hand for testing" from "installed via
    it by hand: Actions → Release → Run workflow (or
    `gh workflow run release.yml -f version=0.1.0`). Nothing publishes on
    push or tag. The scaffolded `.github/workflows/release.yml` builds
-   `avm-plugin-<name>_<os>_<arch>.tar.gz` for `linux_amd64`, `linux_arm64`,
-   `darwin_arm64`, and `darwin_amd64` (Intel Macs), and publishes them as
+   `avm-plugin-<name>_<os>_<arch>.tar.gz` for `linux_amd64`, `linux_arm64`
+   and `darwin_arm64` (Apple Silicon; Intel Macs are not supported), and publishes them as
    GitHub Release assets. This
    is the **required contract** — `avm plugin install` queries your repo's
    `GET /repos/<owner>/<repo>/releases/latest` (`avm plugin install <owner>/<repo>`) and looks for an asset

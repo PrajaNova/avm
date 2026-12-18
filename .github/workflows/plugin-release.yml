@@ -68,32 +68,40 @@ jobs:
           - os: ubuntu-24.04-arm
             target_os: linux
             target_arch: arm64
-          - os: macos-latest
+          # Both Mac builds run on the self-hosted Apple Silicon Mac: arm64
+          # natively, Intel cross-compiled (smoke-tested through Rosetta).
+          - os: self-hosted
             target_os: darwin
             target_arch: arm64
           - os: self-hosted
             target_os: darwin
             target_arch: amd64
+            target: x86_64-apple-darwin
     runs-on: ${{ matrix.os }}
+    env:
+      # Where cargo puts the binary: target/<triple>/release when cross-compiling.
+      BIN_DIR: target/${{ matrix.target && format('{0}/', matrix.target) || '' }}release
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
 
       - name: Build release binary
-        run: cargo build --locked --release --package ${{ env.PLUGIN }}
+        run: cargo build --locked --release --package ${{ env.PLUGIN }} ${{ matrix.target && format('--target {0}', matrix.target) || '' }}
 
       - name: Smoke test
-        run: target/release/${{ env.PLUGIN }} manifest
+        run: ${{ env.BIN_DIR }}/${{ env.PLUGIN }} manifest
 
       - name: Create release archive
         shell: bash
         run: |
           archive="${{ env.PLUGIN }}_${{ matrix.target_os }}_${{ matrix.target_arch }}.tar.gz"
           mkdir -p dist
-          cp target/release/${{ env.PLUGIN }} dist/${{ env.PLUGIN }}
+          cp "$BIN_DIR/${{ env.PLUGIN }}" dist/${{ env.PLUGIN }}
           tar -C dist -czf "$archive" ${{ env.PLUGIN }}
           echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
 

@@ -68,12 +68,10 @@ jobs:
           - os: ubuntu-24.04-arm
             target_os: linux
             target_arch: arm64
-          - os: macos-latest
-            target_os: darwin
-            target_arch: arm64
+          # macOS is Apple Silicon only (no Intel builds); the self-hosted Mac is an M2.
           - os: self-hosted
             target_os: darwin
-            target_arch: amd64
+            target_arch: arm64
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout

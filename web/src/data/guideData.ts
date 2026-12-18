@@ -99,14 +99,14 @@ export const INSTALL_METHODS = [
     name: 'Shell Script',
     tag: 'Recommended',
     command: 'curl -fsSL https://raw.githubusercontent.com/prajanova/avm/main/install.sh | bash',
-    description: 'Detects OS and CPU (Apple Silicon / Intel Mac / Linux amd64 & arm64), verifies the sha256 against the release, and installs avm-bin.'
+    description: 'Detects OS and CPU (Apple Silicon Mac / Linux amd64 & arm64), verifies the sha256 against the release, and installs avm-bin.'
   },
   {
     id: 'brew',
     name: 'Homebrew',
     tag: 'macOS / Linux',
     command: 'brew install prajanova/tap/avm',
-    description: 'Installs from the PrajaNova Homebrew tap (Apple Silicon, Intel, and Linux).'
+    description: 'Installs from the PrajaNova Homebrew tap (Apple Silicon Macs and Linux).'
   },
   {
     id: 'npm',

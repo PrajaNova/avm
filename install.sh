@@ -26,6 +26,12 @@ if [ "$os" = "unknown" ] || [ "$arch" = "unknown" ]; then
     exit 1
 fi
 
+# macOS builds are Apple Silicon only.
+if [ "$os" = "darwin" ] && [ "$arch" = "amd64" ]; then
+    echo "Error: Intel Macs are not supported; avm needs Apple Silicon (arm64)."
+    exit 1
+fi
+
 echo "Detected: $os/$arch"
 
 # Download and install

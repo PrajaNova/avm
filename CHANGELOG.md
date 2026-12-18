@@ -6,6 +6,9 @@ The format follows Keep a Changelog style, and releases use semantic versioning.
 
 ## [Unreleased]
 
+### Removed
+- Intel Mac (`darwin_amd64`) builds of avm and first-party plugins. The archive by that name was an arm64 build, so it never ran on Intel. `install.sh`, npm and Homebrew now stop with a clear error on an Intel Mac. Lockfiles that list `darwin_amd64` still parse.
+
 ## [0.6.0] - 2026-12-18
 
 ### Added

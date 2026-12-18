@@ -11,7 +11,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
-/// Config and plugin-env caches are one file per directory or plugin build and are
+/// Config, plugin-env and plugin-groups caches are one file per directory or plugin build and are
 /// never read again once stale; drop the ones untouched for a month.
 fn prune_stale_caches() {
     let Ok(dir) = shims::avm_home().map(|home| home.join("cache")) else {
@@ -21,7 +21,9 @@ fn prune_stale_caches() {
     for entry in fs::read_dir(dir).into_iter().flatten().flatten() {
         let name = entry.file_name();
         let name = name.to_string_lossy();
-        let stale = (name.starts_with("config-") || name.starts_with("env-"))
+        let stale = ["config-", "env-", "groups-"]
+            .iter()
+            .any(|kind| name.starts_with(kind))
             && entry
                 .metadata()
                 .and_then(|m| m.modified())

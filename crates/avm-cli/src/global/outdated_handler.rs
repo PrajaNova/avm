@@ -5,11 +5,12 @@ use crate::common::ui;
 use crate::config::CONFIG_FILE;
 use crate::constants::msg::{self, fill};
 use crate::global::{ensure_provider_version_installed, provider_by_name, set_tool_version};
+use crate::lockfile::within_group;
 use crate::resolver::{AliasSource, ResolvedConfig};
 use crate::shims;
-use crate::version_files::{numbers, pick};
+use crate::version_files::{group_prefix, numbers, pick, same_version};
 use anyhow::{Context, Result};
-use avm_plugin_sdk::ToolVersionQuery;
+use avm_plugin_sdk::{Groups, ToolVersionQuery};
 use std::path::Path;
 
 struct Status {
@@ -24,15 +25,27 @@ struct Status {
     from_file: bool,
 }
 
-/// Fetches recent version names from the tool's plugin; `None` when no plugin exists, `Some(Err)` when listing fails.
-fn available_versions(tool: &str) -> Option<Result<Vec<String>>> {
+/// Listed version names plus the plugin's groups.
+type Listing = (Vec<String>, Option<Groups>);
+
+/// Version names the tool's plugin lists, kept to `current`'s group so a
+/// `zulu-` pin only upgrades to zulu, plus the plugin's groups; `None` when no
+/// plugin exists, `Some(Err)` when listing fails.
+fn available_versions(tool: &str, current: &str) -> Option<Result<Listing>> {
     let provider = provider_by_name(tool).ok()?;
-    Some(
-        provider
-            .available_versions(ToolVersionQuery::Recent)
-            .map(|versions| versions.into_iter().map(|v| v.version).collect())
-            .with_context(|| fill(msg::OUTDATED_LIST_FAILED, &[("tool", tool)])),
-    )
+    let groups = provider.groups();
+    let listed = provider
+        .available_versions(ToolVersionQuery::Recent)
+        .with_context(|| fill(msg::OUTDATED_LIST_FAILED, &[("tool", tool)]));
+    Some(listed.map(|versions| {
+        // A group with no listed releases just means nothing newer to offer.
+        let names = within_group(versions, current, groups.as_ref())
+            .unwrap_or_default()
+            .into_iter()
+            .map(|v| v.version)
+            .collect();
+        (names, groups)
+    }))
 }
 
 /// Builds one status row per pinned tool (restricted to `only` if non-empty), sorted by tool name.
@@ -43,10 +56,10 @@ fn statuses(cfg: &ResolvedConfig, only: &[String]) -> Result<Vec<Status>> {
     tools.sort_by(|a, b| a.0.cmp(&b.0));
     tools.retain(|(tool, _)| only.is_empty() || only.contains(tool));
     // `None` = no usable plugin for the tool, which is skipped.
-    let lists: Vec<Option<Result<Vec<String>>>> = std::thread::scope(|scope| {
+    let lists: Vec<Option<Result<Listing>>> = std::thread::scope(|scope| {
         let handles: Vec<_> = tools
             .iter()
-            .map(|(tool, _)| scope.spawn(|| available_versions(tool)))
+            .map(|(tool, (current, _))| scope.spawn(|| available_versions(tool, current)))
             .collect();
         handles
             .into_iter()
@@ -57,7 +70,17 @@ fn statuses(cfg: &ResolvedConfig, only: &[String]) -> Result<Vec<Status>> {
         let Some(available) = available else {
             continue;
         };
-        let available = available?;
+        let (available, groups) = available?;
+        // `openjdk-17.0.13+11` and the listed `temurin-17.0.13+11` are one release, not an upgrade.
+        let as_current = |found: Option<String>| {
+            found.map(|v| {
+                if same_version(&v, &current, groups.as_ref()) {
+                    current.clone()
+                } else {
+                    v
+                }
+            })
+        };
         let origin = matches!(source, AliasSource::Local)
             .then(|| cfg.tool_origins.get(&tool))
             .flatten()
@@ -86,9 +109,14 @@ fn statuses(cfg: &ResolvedConfig, only: &[String]) -> Result<Vec<Status>> {
         } else {
             requested.clone()
         };
+        let range = match group_prefix(&range) {
+            Some(prefix) if groups.is_some() => range[prefix.len() + 1..].to_string(),
+            _ => range,
+        };
         rows.push(Status {
-            in_range: pick(&tool, &range, available.clone()),
-            latest: pick(&tool, "*", available),
+            // `available` is already one group and `range` has no prefix.
+            in_range: as_current(pick(&tool, &range, available.clone(), None)),
+            latest: as_current(pick(&tool, "*", available, None)),
             source: origin
                 .cloned()
                 .unwrap_or_else(|| alias_source_label(&source).to_string()),

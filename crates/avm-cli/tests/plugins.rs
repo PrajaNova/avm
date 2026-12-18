@@ -199,7 +199,7 @@ fn native_plugins_lock_and_install_offline_on_this_platform() {
     )
     .unwrap();
     let disco = Disco::new(
-        json!({"java_version":"21.0.1+12","distribution_version":"21.0.1+12","major_version":21,"term_of_support":"lts","links":{"pkg_download_redirect":java_archive}}),
+        json!({"distribution":"temurin","java_version":"21.0.1+12","distribution_version":"21.0.1+12","major_version":21,"term_of_support":"lts","links":{"pkg_download_redirect":java_archive}}),
         &java_hash,
     );
     let disco_url = disco.url.clone();
@@ -250,11 +250,11 @@ fn native_plugins_lock_and_install_offline_on_this_platform() {
     wrong["tools"]["node"]["plugin"]["binaries"][&platform] = json!("0".repeat(64));
     fs::write(&lock_file, wrong.to_string()).unwrap();
     assert!(!run(&["-p", "install", "--frozen"]).status.success());
-    assert_that(&root.join("home/.avm/tools/java/openjdk-21.0.1+12")).does_not_exist();
+    assert_that(&root.join("home/.avm/tools/java/temurin-21.0.1+12")).does_not_exist();
     fs::write(&lock_file, &lock_bytes).unwrap();
     fs::write(&java_archive, "tampered ZIP or tarball").unwrap();
     assert!(!run(&["-p", "install", "--frozen"]).status.success());
-    assert_that(&root.join("home/.avm/tools/java/openjdk-21.0.1+12")).does_not_exist();
+    assert_that(&root.join("home/.avm/tools/java/temurin-21.0.1+12")).does_not_exist();
     fs::remove_dir_all(root).unwrap();
 }
 

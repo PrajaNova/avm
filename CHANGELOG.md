@@ -6,12 +6,17 @@ The format follows Keep a Changelog style, and releases use semantic versioning.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-18
+
 ### Added
+- Java plugin 0.4.0 supports every JDK distribution on the foojay Disco API (Temurin, Zulu, Corretto, Microsoft, Oracle, Liberica, SAP Machine, GraalVM, Semeru, ...). `avm java versions` and a bare `avm java install` ask for the distribution, then the version. Versions are named `<distribution>-<version>` (`zulu-21.0.5+11`, or `zulu-21` for that line's newest); a spec with no distribution, and the older `openjdk-` prefix, still mean Temurin.
+- Plugin protocol: an optional `group` on each listed version and `groups` (default group and aliases) in the manifest, so a plugin's versions can be grouped (see `docs/plugins/CREATING_A_PLUGIN.md`).
 - Python plugin (`avm plugin install python`): relocatable CPython builds from python-build-standalone, `.python-version` pins, and checksum-verified `.avm.lock` installs.
 - `avm plugin install owner/repo` (or a `https://github.com/owner/repo` URL) installs any third-party plugin from its GitHub release, verified against the release's `checksums.txt`; `avm plugin search` also lists GitHub repos tagged `avm-plugin`.
 - GitHub Action (`PrajaNova/avm/action`) and `scripts/ci-setup.sh` for any CI: install avm and plugins, use `.avm.lock` when present (`--frozen`), cache tools and plugins, and export PATH and env. Documented in `docs/ops/CI.md` and the website's Lockfiles & CI page.
 
 ### Changed
+- For grouped plugins (Java), a vendor-prefixed spec (`zulu-21`) only matches that vendor's installed versions, and a bare spec (`21`) only the default vendor's (Temurin). The old `openjdk-` prefix counts as Temurin everywhere, so existing pins and installs keep working.
 - `avm plugin install <name>` and `avm plugin search` read the plugin registry, `registry.json` at the repo root (`{ schema_version, plugins: [{ name, description, section_label, repo }] }`; override with `AVM_REGISTRY_URL`). The binary comes from that repo's GitHub release: the newest `avm-plugin-<name>-v*` release, else its latest. `marketplace/registry.json` stays as a frozen copy with `release_tag` pins for older CLIs.
 - **Breaking:** alias management lives only under `avm alias` (short form `avm -al`): `avm alias add|remove|list`. The top-level `avm add`, `avm remove` and their shortcuts `aa`/`rm` are gone, so `avm <name>` always runs the alias `<name>`. Plugin commands stay under `avm plugin` / `avm -p`.
 - **Breaking:** the top-level `avm list` / `avm ls` is gone. Use `avm alias list` (`avm -al list`), `avm env list`, and the new `avm plugin list` (`avm -p list`), which shows tools with their active and installed versions plus plugin aliases.

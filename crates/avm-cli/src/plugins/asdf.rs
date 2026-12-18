@@ -104,6 +104,7 @@ impl ToolProvider for AsdfToolProvider {
                 channel: Some(self.plugin_name.clone()),
                 is_lts: false,
                 is_security: false,
+                group: None,
             })
             .collect();
         // asdf list-all is usually oldest-first; protocol queries are newest-first.

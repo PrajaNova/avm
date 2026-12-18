@@ -65,12 +65,13 @@ impl PluginProcess {
         })
     }
 
-    /// `env-vars` is read on every prompt and shim call, and is a fixed answer for a
-    /// given plugin binary and version, so it's cached under `~/.avm/cache`. The key
-    /// includes the plugin executable's mtime and size, so updating the plugin
-    /// invalidates it. `avm plugin prune` removes old entries.
-    fn env_cache_path(&self, version: &str) -> Option<PathBuf> {
-        avm_plugin_sdk::download::validate_version(version).ok()?;
+    /// `env-vars` and the manifest's `groups` are read on every prompt and shim
+    /// call, and are fixed answers for a given plugin binary, so they're cached
+    /// under `~/.avm/cache` as `<kind>-<tool>-<key>-…`. The key includes the plugin
+    /// executable's mtime and size, so updating the plugin invalidates it.
+    /// `avm plugin prune` removes old entries.
+    fn cache_path(&self, kind: &str, key: &str) -> Option<PathBuf> {
+        avm_plugin_sdk::download::validate_version(key).ok()?;
         let meta = fs::metadata(&self.executable).ok()?;
         let nanos = meta
             .modified()
@@ -79,11 +80,37 @@ impl PluginProcess {
             .ok()?
             .as_nanos();
         let name = format!(
-            "env-{}-{version}-{nanos}-{}.json",
+            "{kind}-{}-{key}-{nanos}-{}.json",
             self.tool_name,
             meta.len()
         );
         Some(crate::shims::avm_home().ok()?.join("cache").join(name))
+    }
+
+    /// Reads `cache` when it holds a valid answer, else runs `call` and saves its result there.
+    fn cached<T: serde::Serialize + serde::de::DeserializeOwned>(
+        &self,
+        cache: Option<PathBuf>,
+        call: impl FnOnce() -> Result<T>,
+    ) -> Result<T> {
+        if let Some(value) = cache
+            .as_ref()
+            .and_then(|p| fs::read(p).ok())
+            .and_then(|raw| serde_json::from_slice(&raw).ok())
+        {
+            return Ok(value);
+        }
+        let value = call()?;
+        // Best effort: a cache that can't be written just means a spawn next time.
+        if let Some((path, raw)) = cache.zip(serde_json::to_vec(&value).ok()) {
+            if path
+                .parent()
+                .is_some_and(|dir| fs::create_dir_all(dir).is_ok())
+            {
+                let _ = avm_plugin_sdk::storage::atomic_write(&path, &raw);
+            }
+        }
+        Ok(value)
     }
 
     /// Run the plugin with `args` under the install timeout (`AVM_PLUGIN_INSTALL_TIMEOUT`), inheriting stdio so progress streams live.
@@ -121,6 +148,15 @@ impl ToolProvider for PluginProcess {
             .versions)
     }
 
+    fn groups(&self) -> Option<avm_plugin_sdk::Groups> {
+        // A plugin that can't answer is treated as ungrouped, so shims keep working.
+        self.cached(self.cache_path("groups", "manifest"), || {
+            Ok(self.manifest()?.groups)
+        })
+        .ok()
+        .flatten()
+    }
+
     fn available_versions(&self, query: ToolVersionQuery) -> Result<Vec<ToolVersion>> {
         let query_arg = query.to_arg();
         Ok(self
@@ -141,27 +177,11 @@ impl ToolProvider for PluginProcess {
     }
 
     fn env_vars(&self, version: &str) -> Result<HashMap<String, String>> {
-        let cache = self.env_cache_path(version);
-        if let Some(env) = cache
-            .as_ref()
-            .and_then(|p| fs::read(p).ok())
-            .and_then(|raw| serde_json::from_slice(&raw).ok())
-        {
-            return Ok(env);
-        }
-        let env = self
-            .call_json::<avm_plugin_sdk::protocol::EnvVarsResponse>(&["env-vars", version])?
-            .env;
-        // Best effort: a cache that can't be written just means a spawn next time.
-        if let Some((path, raw)) = cache.zip(serde_json::to_vec(&env).ok()) {
-            if path
-                .parent()
-                .is_some_and(|dir| fs::create_dir_all(dir).is_ok())
-            {
-                let _ = avm_plugin_sdk::storage::atomic_write(&path, &raw);
-            }
-        }
-        Ok(env)
+        self.cached(self.cache_path("env", version), || {
+            Ok(self
+                .call_json::<avm_plugin_sdk::protocol::EnvVarsResponse>(&["env-vars", version])?
+                .env)
+        })
     }
 
     fn install(&self, version: &str) -> Result<()> {

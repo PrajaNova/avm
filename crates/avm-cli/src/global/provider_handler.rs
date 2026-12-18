@@ -42,6 +42,10 @@ pub fn cmd_provider_tool(args: Vec<String>, cfg: &ResolvedConfig) -> Result<()> 
         {
             use_provider_version(provider_name, provider.as_ref(), version, true)
         }
+        // Without a terminal there is no picker; the plugin reports the missing version.
+        [cmd] if cmd == "install" && ui::can_select() => {
+            print_available_versions(provider_name, provider.as_ref(), ToolVersionQuery::Recent)
+        }
         [cmd, version] if cmd == "install" => {
             let resolved = resolve_install_version(provider.as_ref(), version)?;
             install_and_pin(provider_name, provider.as_ref(), &resolved, PinScope::Auto)
@@ -226,9 +230,20 @@ pub fn use_provider_version(
     global: bool,
 ) -> Result<()> {
     let version = resolve_install_version(provider, version)?;
-    ensure_provider_version_installed(provider_name, provider, &version)?;
+    use_exact_version(provider_name, provider, &version, global)
+}
+
+/// Installs the exact `version` if missing and pins it locally or globally,
+/// refreshing shims. Pickers call this so the listed version is the one pinned.
+pub fn use_exact_version(
+    provider_name: &str,
+    provider: &dyn ToolProvider,
+    version: &str,
+    global: bool,
+) -> Result<()> {
+    ensure_provider_version_installed(provider_name, provider, version)?;
     with_fresh_shims(provider_name, || {
-        set_tool_version(provider_name, &version, global)
+        set_tool_version(provider_name, version, global)
     })
 }
 
@@ -366,8 +381,25 @@ fn print_available_versions(
         msg::PROVIDER_AVAILABLE_HEADING,
         &[("name", provider_name)],
     ));
-    for version in &versions {
-        ui::info(format!("  {}", version.label));
+    // Grouped lists run to thousands of rows: print the default group by full
+    // name (labels drop the group) and just name the other groups.
+    let groups = provider.groups();
+    let mut others: Vec<String> = versions.iter().filter_map(|v| v.group.clone()).collect();
+    others.dedup();
+    for version in crate::lockfile::within_group(versions, "", groups.as_ref())? {
+        let name = if groups.is_some() {
+            &version.version
+        } else {
+            &version.label
+        };
+        ui::info(format!("  {name}"));
+    }
+    if let Some(groups) = &groups {
+        others.retain(|g| *g != groups.default);
+        ui::info(fill(
+            msg::PROVIDER_OTHER_GROUPS,
+            &[("name", provider_name), ("groups", &others.join(", "))],
+        ));
     }
 
     ui::blank();

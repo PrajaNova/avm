@@ -38,6 +38,7 @@ fn to_tool_version(entry: IndexEntry) -> ToolVersion {
         is_lts: lts.is_some(),
         channel: lts,
         is_security: entry.security,
+        group: None,
     }
 }
 

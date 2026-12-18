@@ -127,6 +127,7 @@ pub fn available_versions(query: ToolVersionQuery) -> Result<Vec<ToolVersion>> {
             channel: None,
             is_lts: false,
             is_security: false,
+            group: None,
         })
         .collect();
     // Every CPython is 3.x, so the "major" a query selects is the minor line:

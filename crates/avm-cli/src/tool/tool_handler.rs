@@ -83,7 +83,8 @@ pub fn temporary_tool_env(
             spec.to_string()
         } else if no_install {
             let range = if spec == "latest" { "*" } else { spec };
-            crate::version_files::pick(tool, range, provider.installed_versions()?)
+            let groups = provider.groups();
+            crate::version_files::pick(tool, range, provider.installed_versions()?, groups.as_ref())
                 .ok_or_else(not_installed)?
         } else {
             crate::lockfile::resolve_spec(provider.as_ref(), spec.trim())?

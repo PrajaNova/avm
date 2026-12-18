@@ -75,7 +75,7 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "avm-cli"
-version = "0.5.1-beta.1"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "avm-plugin-sdk",
@@ -103,7 +103,7 @@ dependencies = [
 
 [[package]]
 name = "avm-plugin-java"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "anyhow",
  "avm-plugin-sdk",
@@ -136,7 +136,7 @@ dependencies = [
 
 [[package]]
 name = "avm-plugin-sdk"
-version = "0.5.1-beta.1"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "fs-err",

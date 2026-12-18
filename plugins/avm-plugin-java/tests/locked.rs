@@ -41,8 +41,8 @@ fn resolves_cross_platform_java_and_installs_without_the_live_index() {
         ("macos", "aarch64", "tar.gz", ""),
         ("windows", "x64", "zip", ""),
     ] {
-        let index = root.join(format!("disco/packages?distribution=temurin&operating_system={os}&architecture={arch}&archive_type={ext}&package_type=jdk&release_status=ga{libc}"));
-        let package = serde_json::json!({"java_version":"21.0.1+12","distribution_version":"21.0.1+12","major_version":21,"term_of_support":"lts","links":{"pkg_download_redirect":archive,"pkg_info_uri":info}});
+        let index = root.join(format!("disco/packages?distribution=temurin&operating_system={os}&architecture={arch}&archive_type={ext}&package_type=jdk&release_status=ga&javafx_bundled=false{libc}"));
+        let package = serde_json::json!({"distribution":"temurin","java_version":"21.0.1+12","distribution_version":"21.0.1+12","major_version":21,"term_of_support":"lts","links":{"pkg_download_redirect":archive,"pkg_info_uri":info}});
         fs::write(
             index,
             serde_json::to_vec(&serde_json::json!({"result":[package]})).unwrap(),

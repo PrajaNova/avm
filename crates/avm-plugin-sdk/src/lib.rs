@@ -14,6 +14,19 @@ pub struct Manifest {
     pub description: Option<String>,
     pub section_label: Option<String>,
     pub homepage: Option<String>,
+    /// Set by plugins whose versions carry a `group` (see `ToolVersion::group`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub groups: Option<Groups>,
+}
+
+/// How a plugin's grouped versions resolve.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Groups {
+    /// Group a spec with no `<group>-` prefix resolves in (Java: `temurin`).
+    pub default: String,
+    /// Older prefixes that also mean `default` (Java: `openjdk`).
+    #[serde(default)]
+    pub aliases: Vec<String>,
 }
 
 impl Manifest {
@@ -26,6 +39,7 @@ impl Manifest {
             description: Some(description.to_string()),
             section_label: Some(section_label.to_string()),
             homepage: Some(format!("https://github.com/PrajaNova/avm-plugin-{name}")),
+            groups: None,
         }
     }
 }
@@ -92,6 +106,11 @@ pub struct ToolVersion {
     pub channel: Option<String>,
     pub is_lts: bool,
     pub is_security: bool,
+    /// Family the version belongs to (a JDK distribution such as `zulu`).
+    /// Grouped versions are named `<group>-<version>`; pickers ask for the
+    /// group first and a spec without a group prefix means `Groups::default`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group: Option<String>,
 }
 
 /// The user's home: `$HOME`, else `%USERPROFILE%` (Windows).
@@ -366,6 +385,10 @@ pub trait ToolProvider: Send + Sync {
     fn installed_versions(&self) -> anyhow::Result<Vec<String>>;
     /// Versions that can be installed, filtered by `query`. May hit the network.
     fn available_versions(&self, query: ToolVersionQuery) -> anyhow::Result<Vec<ToolVersion>>;
+    /// How grouped versions resolve; `None` (the default) for plain version lists.
+    fn groups(&self) -> Option<Groups> {
+        None
+    }
     /// The tool's main executable for `version`, or `None` when it has none.
     fn executable_path(&self, version: &str) -> anyhow::Result<Option<PathBuf>>;
     /// Environment variables this tool should export when selected (e.g.

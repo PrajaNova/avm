@@ -63,7 +63,7 @@ export const PLUGIN_WALKTHROUGHS: Record<string, { title: string; badge: string;
   },
 
   java: {
-    title: 'OpenJDK Temurin Plugin Walkthrough',
+    title: 'Java Plugin Walkthrough',
     badge: 'avm-plugin-java',
     steps: [
       {
@@ -71,7 +71,7 @@ export const PLUGIN_WALKTHROUGHS: Record<string, { title: string; badge: string;
         stepNumber: '01',
         label: 'Add Plugin',
         command: 'avm plugin install java',
-        comment: '# Install native OpenJDK provider powered by Eclipse Temurin & Foojay Disco API',
+        comment: '# Install the native Java provider, powered by the foojay Disco API',
         output: 'Fetching \'java\' from PrajaNova/avm-plugin-java...\n✓ Installed java v0.2.0',
         timing: '0.8s'
       },
@@ -80,26 +80,26 @@ export const PLUGIN_WALKTHROUGHS: Record<string, { title: string; badge: string;
         stepNumber: '02',
         label: 'Browse JDKs',
         command: 'avm java versions',
-        comment: '# Queries Foojay Disco API for certified Eclipse Temurin OpenJDK builds',
-        output: 'Available OpenJDK versions (Eclipse Temurin):\n  openjdk-21.0.6+7  (LTS - Java 21)\n  openjdk-17.0.13+11 (LTS - Java 17)\n  openjdk-11.0.25+9  (LTS - Java 11)\n  openjdk-8u432-b06  (LTS - Java 8)',
+        comment: '# Pick a distribution first, then one of its versions',
+        output: 'Which java distribution?\n> temurin\n  corretto\n  microsoft\n  zulu\n  ...\nAvailable java versions (✓ installed, ● selected)\n> temurin-21.0.6+7\n  temurin-17.0.13+11',
         timing: '320ms'
       },
       {
         id: 'java-install-version',
         stepNumber: '03',
-        label: 'Install OpenJDK 17',
+        label: 'Install Java 17',
         command: 'avm java install 17',
-        comment: '# Bare major "17" automatically resolves to latest stable patch build',
-        output: 'Resolved "17" → openjdk-17.0.13+11\nDownloading Eclipse Temurin tar.gz from github.com/adoptium/temurin17-binaries...\nExtracting to ~/.avm/tools/java/openjdk-17.0.13+11...\n✓ Successfully installed OpenJDK 17.0.13+11',
+        comment: '# A bare major resolves to the newest Temurin build; zulu-17 would pick Zulu',
+        output: 'Resolved "17" → temurin-17.0.13+11\nDownloading Eclipse Temurin tar.gz from github.com/adoptium/temurin17-binaries...\nExtracting to ~/.avm/tools/java/temurin-17.0.13+11...\n✓ Installed java temurin-17.0.13+11',
         timing: '3.1s'
       },
       {
         id: 'java-use-pin',
         stepNumber: '04',
         label: 'Pin Local Version',
-        command: 'avm java use openjdk-17.0.13+11',
-        comment: '# Pin OpenJDK specifically for this project directory',
-        output: '✓ Updated ./.avm.json:\n  "tools": {\n    "java": "openjdk-17.0.13+11"\n  }\nDirectory activated: OpenJDK 17',
+        command: 'avm java use temurin-17.0.13+11',
+        comment: '# Pin this JDK for this project directory',
+        output: '✓ Updated ./.avm.json:\n  "tools": {\n    "java": "temurin-17.0.13+11"\n  }\nDirectory activated: Java 17',
         timing: '<1ms'
       },
       {
@@ -108,7 +108,7 @@ export const PLUGIN_WALKTHROUGHS: Record<string, { title: string; badge: string;
         label: 'JAVA_HOME Injection',
         command: 'avm env',
         comment: '# Automatically exports and injects JAVA_HOME for Gradle, Maven, and Android builds',
-        output: 'export JAVA_HOME="/Users/dev/.avm/tools/java/openjdk-17.0.13+11"\nexport PATH="/Users/dev/.avm/shims:$PATH"',
+        output: 'export JAVA_HOME="/Users/dev/.avm/tools/java/temurin-17.0.13+11"\nexport PATH="/Users/dev/.avm/shims:$PATH"',
         timing: '<0.3ms'
       },
       {
@@ -116,7 +116,7 @@ export const PLUGIN_WALKTHROUGHS: Record<string, { title: string; badge: string;
         stepNumber: '06',
         label: 'Verify Java',
         command: 'java -version',
-        comment: '# Shims transparently route to the directory\'s pinned OpenJDK release',
+        comment: '# Shims transparently route to the directory\'s pinned JDK',
         output: 'openjdk version "17.0.13" 2024-10-15\nOpenJDK Runtime Environment Temurin-17.0.13+11 (build 17.0.13+11)\nOpenJDK 64-Bit Server VM Temurin-17.0.13+11 (build 17.0.13+11, mixed mode)',
         timing: '<0.4ms'
       }

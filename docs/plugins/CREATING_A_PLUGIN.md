@@ -86,7 +86,7 @@ success purely via exit code — no JSON envelope for those two.
 | Command | Args | stdout (JSON) |
 | --- | --- | --- |
 | `manifest` | — | `{"name","version","api_version","description","section_label","homepage"}` |
-| `versions` | `--query recent\|latest\|major:<N>` | `{"versions":[{"version","label","channel","is_lts","is_security"}]}` |
+| `versions` | `--query recent\|latest\|major:<N>` | `{"versions":[{"version","label","channel","is_lts","is_security","group"?}]}` (optional `group`: see below) |
 | `is-installed` | `<version>` | `{"installed": bool}` |
 | `installed-versions` | — | `{"versions": [string]}` |
 | `executable-path` | `<version>` | `{"path": string\|null}` |
@@ -95,6 +95,17 @@ success purely via exit code — no JSON envelope for those two.
 | `uninstall` | `<version>` | *(no JSON — stdio inherited, exit code only)* |
 | `resolve` (optional) | One JSON argument: `{"version":"20.11.1","platforms":["linux_amd64","darwin_arm64"]}` | `{"version":"20.11.1","assets":{"linux_amd64":{"url":"https://…","sha256":"…"},"darwin_arm64":{"url":"https://…","sha256":"…"}}}` |
 | `install-locked` (optional) | `<version> <asset-json>`; asset has `url` and `sha256` | *(no JSON — stdio inherited, exit code only)* |
+
+**Grouped versions.** A plugin whose versions come in families (Java's JDK
+distributions) sets `group` on each version and names it `<group>-<version>`
+(`zulu-21.0.5+11`); group names are lowercase letters and `_` only. The
+manifest declares `"groups": {"default": "temurin", "aliases": ["openjdk"]}`.
+The host then asks for the group before the version in its pickers, resolves
+`<group>-21` within that group, resolves a spec with no group prefix (or an
+alias prefix) within `default`, and rejects a prefix with no matching releases
+(`zlu-21`) instead of guessing. Installed-version matching is name-based: a
+prefixed spec only matches names with the same prefix. Omit `group` and
+`groups` for plain version lists.
 
 For lockfiles, implement `ToolProvider::resolve_downloads` and
 `ToolProvider::install_locked`. The host resolves fuzzy selections first, so
@@ -195,7 +206,7 @@ most of what a new plugin needs:
 | Plugin | What's interesting about it |
 | --- | --- |
 | [avm-plugin-node](https://github.com/PrajaNova/avm/tree/main/plugins/avm-plugin-node) | Simplest full example — `curl`+parse a version index, `curl`+`tar` install. First-party plugins live in the Cargo workspace but execute through the same protocol as third-party plugins. |
-| [avm-plugin-java](https://github.com/PrajaNova/avm/tree/main/plugins/avm-plugin-java) | Version index from a third-party aggregator API (foojay Disco), filtered to one vendor (Temurin). `env_vars` returns `JAVA_HOME`. |
+| [avm-plugin-java](https://github.com/PrajaNova/avm/tree/main/plugins/avm-plugin-java) | Version index from a third-party aggregator API (foojay Disco), across every distribution, each version tagged with a `group` (see `versions` above). `env_vars` returns `JAVA_HOME`. |
 | [avm-plugin-python](https://github.com/PrajaNova/avm/tree/main/plugins/avm-plugin-python) | Whole-history version index from one cached NDJSON feed that carries every archive's URL and sha256, so `resolve`/`install` need no per-release lookups. |
 | [avm-plugin-android](https://github.com/PrajaNova/avm/tree/main/plugins/avm-plugin-android) | The most involved `install`: multiple SDK components via `sdkmanager`, a JDK dependency check, wrapper scripts written to `bin/` so `adb`/`sdkmanager`/`avdmanager`/`emulator` all resolve correctly. `env_vars` returns both `ANDROID_HOME` and `ANDROID_SDK_ROOT`. |
 

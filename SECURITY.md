@@ -15,7 +15,7 @@ Only the latest version of **avm** is currently supported for security updates.
   the release's `checksums.txt` before extracting; a mismatch aborts with
   nothing installed.
 - First-party plugins verify the runtimes they download: Node.js against
-  `SHASUMS256.txt`, Temurin JDKs against foojay's sha256, and the Android
+  `SHASUMS256.txt`, JDKs against the sha256 foojay lists, and the Android
   cmdline-tools zip against a pinned sha256 (`sdkmanager` verifies the rest).
 - `install.sh` and the npm installer verify `avm-bin` the same way.
 - Releases carry GitHub build provenance attestations

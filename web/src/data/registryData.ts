@@ -31,23 +31,23 @@ export const EXTENDED_PLUGIN_METADATA: Record<string, PluginDetail> = {
   java: {
     envVars: ['JAVA_HOME', 'PATH (via shims)'],
     highlights: [
-      'Eclipse Temurin builds powered by foojay Disco API',
+      'Every JDK distribution on the foojay Disco API: Temurin, Zulu, Corretto, Microsoft, Oracle and more',
       'Automatic in-process JAVA_HOME export upon version activation',
-      'Exact build pin or bare major support (e.g. "17" resolves to latest)',
-      'Installs with openjdk- prefix for seamless coexistence',
+      'Pick a distribution, then a version; "zulu-21" or a bare "21" (Temurin) resolves to the newest build',
+      'Versions named <distribution>-<version>; older openjdk- pins keep meaning Temurin',
       'Cross-platform lock metadata and verified offline-metadata installs'
     ],
     keyCommands: [
-      { command: 'avm plugin install java', description: 'Install native OpenJDK provider binary' },
-      { command: 'avm java versions', description: 'Browse available OpenJDK Temurin builds' },
-      { command: 'avm java 17 versions', description: 'List all patch builds for OpenJDK 17' },
-      { command: 'avm java install 17', description: 'Install latest OpenJDK 17 and pin locally' },
-      { command: 'avm java use openjdk-17.0.13+11', description: 'Select exact Java version in .avm.json' },
-      { command: 'avm java list', description: 'Show currently selected and installed OpenJDK versions' }
+      { command: 'avm plugin install java', description: 'Install the native Java provider binary' },
+      { command: 'avm java versions', description: 'Pick a JDK distribution, then a version' },
+      { command: 'avm java 17 versions', description: 'Pick from every distribution\'s Java 17 builds' },
+      { command: 'avm java install zulu-21', description: 'Install the newest Zulu 21 and pin locally' },
+      { command: 'avm java use temurin-17.0.13+11', description: 'Select an exact JDK in .avm.json' },
+      { command: 'avm java list', description: 'Show the selected and installed JDKs' }
     ],
     sampleConfig: `{
   "tools": {
-    "java": "openjdk-17.0.13+11"
+    "java": "temurin-17.0.13+11"
   },
   "env": {
     "GRADLE_OPTS": "-Dorg.gradle.daemon=true"

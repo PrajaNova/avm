@@ -43,6 +43,7 @@ pub const PROVIDER_HELP: &str = concat!(
     "  latest versions              Pick the latest available version\n",
     "  use <version> [-g|--global]  Set version locally or globally\n",
     "  set <version> [-g|--global]  Alias for use\n",
+    "  install                      Pick a version to install (grouped plugins ask the group first)\n",
     "  install <version|latest|N>   Install + auto-pin (local; global if unpinned)\n",
     "  install <version> --global   Install + pin globally only\n",
     "  install <version> --no-pin   Install without pinning\n",
@@ -81,6 +82,9 @@ pub const PROVIDER_MENU_ACTIONS: [&str; 5] = [
 ];
 pub const PROVIDER_UNINSTALL_NONE: &str = "No installed {name} versions to remove.";
 pub const PROVIDER_UNINSTALL_TITLE: &str = "Uninstall which {name} version?";
+pub const PROVIDER_OTHER_GROUPS: &str =
+    "Other distributions: {groups} (pick one in a terminal, or `avm {name} install <distribution>-<major>`)";
+pub const PROVIDER_GROUP_TITLE: &str = "Which {name} distribution?";
 pub const PROVIDER_VERSIONS_TITLE: &str = "Available {name} versions (✓ installed, ● selected)";
 pub const PROVIDER_SCOPE_LOCAL: &str = "Local: this project (writes .avm.json)";
 pub const PROVIDER_SCOPE_GLOBAL: &str = "Global: every project";

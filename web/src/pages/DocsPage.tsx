@@ -94,7 +94,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
                 </h1>
                 <p className="text-secondary text-base leading-relaxed max-w-3xl">
                   <strong className="text-ink">avm</strong> is an ultra-fast, native CLI version manager and project orchestrator. 
-                  It manages multiple runtime versions (like Node.js, OpenJDK Temurin, Android SDK) and anchors directory-scoped command aliases and environment variables in a single version-controlled configuration.
+                  It manages multiple runtime versions (like Node.js, Java JDKs, Android SDK) and anchors directory-scoped command aliases and environment variables in a single version-controlled configuration.
                 </p>
               </div>
 
@@ -491,7 +491,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                 <h2 className="text-xl font-bold text-ink">Verified downloads</h2>
                 <ul className="space-y-1.5 list-disc pl-5">
                   <li><strong className="text-ink">Plugins:</strong> <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">avm plugin install</code> checks the archive against the release's <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">checksums.txt</code> before extracting. A mismatch aborts with nothing installed.</li>
-                  <li><strong className="text-ink">Runtimes:</strong> Node.js is checked against <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">SHASUMS256.txt</code>, Temurin JDKs against foojay's sha256, and the Android cmdline-tools zip against a pinned sha256 (<code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">sdkmanager</code> verifies the rest).</li>
+                  <li><strong className="text-ink">Runtimes:</strong> Node.js is checked against <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">SHASUMS256.txt</code>, JDKs against foojay's sha256, and the Android cmdline-tools zip against a pinned sha256 (<code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">sdkmanager</code> verifies the rest).</li>
                   <li><strong className="text-ink">avm itself:</strong> <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">install.sh</code>, <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">install.ps1</code> and the npm installer verify <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">avm-bin</code> the same way.</li>
                   <li><strong className="text-ink">Provenance:</strong> every release carries a GitHub build attestation. Check it with <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">gh attestation verify &lt;archive&gt; --owner PrajaNova</code>.</li>
                   <li><code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">AVM_ALLOW_UNVERIFIED=1</code> is the only way to skip verification.</li>

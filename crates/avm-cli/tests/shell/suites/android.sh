@@ -11,10 +11,10 @@ L="${ANDROID_LOCAL:-35}"
 check_aliases_and_env "$W" "$P"
 
 log "android: a JDK for sdkmanager"
-if ! avm java list 2>/dev/null | grep -q openjdk; then
+if ! avm java list 2>/dev/null | grep -q temurin; then
   install_test_plugin java >/dev/null && avm java install 17 -g >/dev/null
 fi
-expect_contains "a managed JDK is available" "$(avm java list 2>&1)" "openjdk"
+expect_contains "a managed JDK is available" "$(avm java list 2>&1)" "temurin"
 
 log "android: plugin"
 expect_ok "install android plugin under test" install_test_plugin android

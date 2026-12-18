@@ -1,6 +1,8 @@
 # avm-plugin-java
 
-avm's native OpenJDK provider: version install/switching and automatic
+avm's native Java provider: install and switch JDKs from every
+distribution on the foojay Disco API (Temurin, Zulu, Corretto, Microsoft,
+Oracle, Liberica, SAP Machine, GraalVM, Semeru, ...), with automatic
 `JAVA_HOME`. Works with [avm](https://github.com/PrajaNova/avm) via avm's
 plugin marketplace — install with:
 
@@ -15,12 +17,19 @@ building or publishing this workspace plugin.
 
 ## Features
 
-- **Live version index, OpenJDK only** — `avm java versions` reads the
-  [foojay Disco API](https://api.foojay.io), filtered to `temurin`
-  (Eclipse Adoptium's build of OpenJDK — the reference "no vendor games"
-  distribution, and unlike some vendors it keeps its full historical patch
-  archive instead of pruning old releases). One request returns the whole
-  patch history already sorted newest-first.
+- **Every JDK distribution** — `avm java versions` reads the
+  [foojay Disco API](https://api.foojay.io) and asks for the distribution
+  first, then the version. One request returns every distribution's patch
+  history for your platform. Temurin (Eclipse Adoptium's vendor-neutral
+  OpenJDK build) is the default when a version names no distribution.
+- **Checksum-verified installs** — the archive is checked against the sha256
+  foojay lists, inline or as a vendor checksum file. Only distributions known
+  to publish a sha256 are listed: Temurin, Zulu, Microsoft, Oracle, Oracle
+  OpenJDK, Semeru, SAP Machine, GraalVM and Mandrel. The rest (Corretto,
+  Liberica, JetBrains, Kona, Dragonwell, ...) are hidden and refused before
+  downloading unless `AVM_ALLOW_UNVERIFIED=1`.
+- **Cached index** — the package index is reused from `~/.avm/cache` for 10
+  minutes, so browsing then installing downloads it once.
 - **Version install & switching** — per-project (local) and machine-wide
   (global) pins, same model as jenv/asdf-java/sdkman.
 - **Automatic `JAVA_HOME`** — computed directly from the selected version,
@@ -37,20 +46,32 @@ Once installed (`avm plugin add java`), everything is under `avm java`:
 | --- | --- |
 | `avm java` | Interactive menu (list / browse versions / install latest / uninstall / help) |
 | `avm java list` | Show the selected and installed versions |
-| `avm java versions` | Browse the 10 most recent releases |
-| `avm java <major> versions` | e.g. `avm java 17 versions` — every patch release on that major line |
+| `avm java versions` | Pick a distribution, then a version, then where to pin it |
+| `avm java <major> versions` | e.g. `avm java 17 versions` — the same picker, limited to that major line |
 | `avm java latest versions` | Just the newest release |
 | `avm java use <version> [-g\|--global]` | Select an installed version, locally (default) or globally |
 | `avm java set <version> [-g\|--global]` | Alias for `use` |
+| `avm java install` | Same picker as `versions`: distribution, then version |
 | `avm java install <version\|latest\|N>` | Install (if missing) + auto-pin: local, and global too if nothing's pinned globally yet |
 | `avm java install <version> --global` | Install + pin globally only |
 | `avm java install <version> --no-pin` | Install without touching any pin |
 | `avm java uninstall <version>` | Remove a managed version |
 
-`<version>` accepts an exact Temurin version (`17.0.13+11`), a bare major
-(`17` — resolves to that major's latest), or `latest`. Versions install
-with an `openjdk-` prefix on disk (`~/.avm/tools/java/openjdk-17.0.13+11`)
-so an existing manually-pinned `openjdk-*` version string keeps working.
+Versions are named `<distribution>-<java version>` and install under
+`~/.avm/tools/java/<version>`. `<version>` accepts:
+
+- an exact version: `zulu-21.0.5+11`, `temurin-17.0.13+11`
+- a distribution and major: `zulu-21`, `sap_machine-17` (that line's newest)
+- a bare major or `latest` with no distribution: Temurin
+  (`21` → `temurin-21.x`); if Temurin has no build for that major on your
+  platform, avm says so rather than picking another vendor
+
+A distribution typo (`zlu-21`) is an error listing the distributions that
+have a match.
+
+The older `openjdk-` prefix still means Temurin, so existing
+`openjdk-17.0.13+11` pins and installs keep working: a `temurin-` version
+uses an existing `openjdk-` install instead of downloading it again.
 
 ## Environment
 

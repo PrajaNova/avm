@@ -19,7 +19,7 @@ export const SEO_GUIDES: SeoGuide[] = [
       { label: 'Switch Node.js versions per project', to: '/guides/switch-node-versions-per-project' },
     ],
     sections: [
-      { title: 'Why people move away from nvm', paragraphs: ['nvm is a shell script focused on Node.js. Java and the Android SDK need separate tools, and each tool has its own install, switching and configuration habits.', 'AVM handles Node.js, Java (Temurin OpenJDK), Python (CPython) and the Android SDK through plugins with one command style, one project file (.avm.json) and one lockfile format for Node.js, Java and Python.'] },
+      { title: 'Why people move away from nvm', paragraphs: ['nvm is a shell script focused on Node.js. Java and the Android SDK need separate tools, and each tool has its own install, switching and configuration habits.', 'AVM handles Node.js, Java (any JDK distribution), Python (CPython) and the Android SDK through plugins with one command style, one project file (.avm.json) and one lockfile format for Node.js, Java and Python.'] },
       { title: 'Keep your .nvmrc', paragraphs: ['You do not need to rewrite anything. AVM reads .nvmrc, .node-version and package.json (volta.node, or the engines.node range) by default, searching upward from the current directory. Partial specs such as 20 or lts/* resolve to the newest installed match.', 'Run avm which to see which file decided the version.'], code: '$ avm which node\ntool \'node\': 20.11.1 (from ./.nvmrc)' },
       { title: 'Install and switch', paragraphs: ['Install AVM, add the shell hook, add the Node.js plugin and install a version. avm node use pins it in the project; add --global to set your machine default.'], code: 'echo \'eval "$(avm shell-init)"\' >> ~/.zshrc\nsource ~/.zshrc\navm plugin install node\navm node install 22\navm node use 22' },
       { title: 'What you gain over nvm', paragraphs: ['One tool for Node.js, Java and the Android SDK. Checksum-verified downloads. A committed .avm.lock with exact versions and archive SHA-256 for Node.js and Java, enforced in CI with avm -p install --frozen. Native Windows support with PowerShell integration.', 'Project aliases and environment variables live next to the versions in .avm.json, and cloned projects stay inactive until you run avm trust.'] },
@@ -47,15 +47,15 @@ export const SEO_GUIDES: SeoGuide[] = [
   {
     slug: 'manage-java-versions',
     title: 'Manage multiple Java versions on macOS, Linux and Windows',
-    description: 'Install several JDKs, pin one per project and get JAVA_HOME set automatically, using AVM and Temurin OpenJDK builds on macOS, Linux and Windows.',
-    intro: 'Projects often need different JDKs, and setting JAVA_HOME by hand is easy to get wrong. AVM installs Temurin OpenJDK builds, pins one version per project and sets JAVA_HOME for you.',
+    description: 'Install several JDKs, pin one per project and get JAVA_HOME set automatically, using AVM and any JDK distribution (Temurin, Zulu, Corretto and more) on macOS, Linux and Windows.',
+    intro: 'Projects often need different JDKs, and setting JAVA_HOME by hand is easy to get wrong. AVM installs JDKs from any distribution, pins one version per project and sets JAVA_HOME for you.',
     related: [
       { label: 'Java plugin', to: '/marketplace/java' },
       { label: 'Environment variables', to: '/docs/manage/environment' },
       { label: 'Lockfiles and CI', to: '/docs/manage/lockfiles' },
     ],
     sections: [
-      { title: 'Install the Java plugin and a JDK', paragraphs: ['The Java plugin downloads Eclipse Temurin builds. List what is available, then install a major or exact version.'], code: 'avm plugin install java\navm java versions\navm java install 21' },
+      { title: 'Install the Java plugin and a JDK', paragraphs: ['The Java plugin downloads JDKs from every distribution on the foojay Disco API. avm java versions asks for the distribution, then the version. A bare major installs Temurin; prefix it to choose another distribution.'], code: 'avm plugin install java\navm java versions\navm java install 21\navm java install zulu-21' },
       { title: 'Pin a JDK per project', paragraphs: ['avm java use writes the version to .avm.json for the current repository; add --global for a machine default. AVM also reads .java-version and .sdkmanrc, so existing projects work unchanged.'], code: 'avm java use 21\navm java use 17 --global' },
       { title: 'JAVA_HOME without editing profiles', paragraphs: ['The plugin provides JAVA_HOME for the selected version when commands run through AVM, so you do not export it in your shell profile. Check the result with avm which java.'] },
       { title: 'Build with another JDK once', paragraphs: ['Run a single command against a different JDK without touching your pins.'], code: 'avm x java@17 -- ./gradlew build' },

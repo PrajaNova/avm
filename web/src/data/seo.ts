@@ -22,7 +22,7 @@ const docs = ASDF_SIDEBAR_CONFIG.flatMap((g) => g.items.filter((i) => !i.externa
 
 export const SEO_PAGES: PageSeo[] = [
   { path: '/', title: HOME_TITLE, description: HOME_DESC, inSitemap: true },
-  { path: '/marketplace', title: 'AVM plugins: Node.js, Java, Python and Android SDK', description: 'Official AVM plugins for Node.js, Java (Temurin OpenJDK), Python (CPython) and the Android SDK. Each lists supported platforms, lockfile support and its install command.', inSitemap: true },
+  { path: '/marketplace', title: 'AVM plugins: Node.js, Java, Python and Android SDK', description: 'Official AVM plugins for Node.js, Java (any JDK distribution), Python (CPython) and the Android SDK. Each lists supported platforms, lockfile support and its install command.', inSitemap: true },
   { path: '/changelog', title: 'AVM changelog and release notes', description: 'What changed in each AVM release: new commands, plugin updates and fixes.', inSitemap: true },
   ...docs.map(({ id, text, link }) => {
     const guide = FEATURE_GUIDES[id];

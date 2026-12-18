@@ -4,6 +4,7 @@
 //! plugin, because this runs on every shimmed `node`/`java` call.
 // ponytail: first-party tools only; add `version-files`/`parse-version-file`
 // plugin verbs when a third-party plugin needs its own files.
+use avm_plugin_sdk::Groups;
 use fs_err as fs;
 use nodejs_semver::{Range, Version};
 use std::collections::HashMap;
@@ -114,11 +115,19 @@ pub fn resolve(tool: &str, spec: &str) -> String {
                 .collect()
         })
         .unwrap_or_default();
-    pick(tool, spec, installed).unwrap_or_else(|| spec.trim_start_matches('v').to_string())
+    let groups = crate::plugins::groups_for(tool);
+    pick(tool, spec, installed, groups.as_ref())
+        .unwrap_or_else(|| spec.trim_start_matches('v').to_string())
 }
 
-/// Newest of `installed` (any list of version names) matching `spec`.
-pub(crate) fn pick(tool: &str, spec: &str, installed: Vec<String>) -> Option<String> {
+/// Newest of `installed` (any list of version names) matching `spec`. With
+/// `groups` (see `avm_plugin_sdk::Groups`), only names in `spec`'s group match.
+pub(crate) fn pick(
+    tool: &str,
+    spec: &str,
+    installed: Vec<String>,
+    groups: Option<&Groups>,
+) -> Option<String> {
     let spec = spec.trim();
     if let Some(exact) = installed
         .iter()
@@ -126,9 +135,16 @@ pub(crate) fn pick(tool: &str, spec: &str, installed: Vec<String>) -> Option<Str
     {
         return Some(exact.clone());
     }
+    // A vendor-prefixed spec (`zulu-21`) only matches that vendor's versions;
+    // ungrouped tools compare the prefix as text.
+    let same_group = |name: &str| match groups {
+        Some(groups) => group_of(name, groups) == group_of(spec, groups),
+        None => group_prefix(spec).is_none_or(|g| group_prefix(name) == Some(g)),
+    };
     // Sorted by version, then build (`17.0.2+8` < `17.0.13+11`), then name.
     let mut candidates: Vec<(Vec<u64>, u64, String)> = installed
         .into_iter()
+        .filter(|name| same_group(name))
         .filter_map(|name| Some((numbers(&name)?, build(&name), name)))
         .collect();
     candidates.sort();
@@ -186,6 +202,34 @@ const NODE_LTS: [(&str, u64); 11] = [
     ("krypton", 24),
 ];
 
+/// The `<group>-` prefix of a version name or spec (`zulu` in `zulu-21`):
+/// lowercase letters and `_` only, so `17 - 21` or `miniconda3-4.7` have none.
+pub(crate) fn group_prefix(name: &str) -> Option<&str> {
+    let (prefix, _) = name.split_once('-')?;
+    (!prefix.is_empty() && prefix.bytes().all(|c| c.is_ascii_lowercase() || c == b'_'))
+        .then_some(prefix)
+}
+
+/// The group a version name or spec belongs to: its prefix, the default for
+/// an alias prefix (`openjdk-` → `temurin`) or no prefix (`21` → `temurin`).
+pub(crate) fn group_of<'a>(name: &'a str, groups: &'a Groups) -> &'a str {
+    match group_prefix(name) {
+        Some(prefix) if !groups.aliases.iter().any(|a| a == prefix) => prefix,
+        _ => &groups.default,
+    }
+}
+
+/// True when two names are the same release, allowing for group aliases:
+/// `openjdk-17.0.13+11` and `temurin-17.0.13+11` are one JDK.
+pub(crate) fn same_version(a: &str, b: &str, groups: Option<&Groups>) -> bool {
+    a == b
+        || groups.is_some_and(|groups| {
+            group_of(a, groups) == group_of(b, groups)
+                && numbers(a) == numbers(b)
+                && build(a) == build(b)
+        })
+}
+
 /// Numeric version components, build suffix excluded:
 /// `openjdk-17.0.9+9` → `[17, 0, 9]`, `openjdk-17+35` → `[17]`.
 pub(crate) fn numbers(name: &str) -> Option<Vec<u64>> {
@@ -233,7 +277,7 @@ mod tests {
     #[test]
     fn picks_newest_installed_match() {
         let node = installed(&["18.19.0", "20.11.1", "20.9.0", "21.1.0", "22.3.0"]);
-        let p = |spec: &str| pick("node", spec, node.clone());
+        let p = |spec: &str| pick("node", spec, node.clone(), None);
         assert_eq!(p("20").as_deref(), Some("20.11.1"));
         assert_eq!(p("v20.9.0").as_deref(), Some("20.9.0"));
         assert_eq!(p("lts/*").as_deref(), Some("22.3.0"));
@@ -246,16 +290,51 @@ mod tests {
         assert_eq!(p("~20.9").as_deref(), Some("20.9.0"));
         assert_eq!(p("19"), None);
         let python = installed(&["3.11.9", "3.12.3", "3.12.10"]);
-        assert_eq!(pick("python", "3.12", python).as_deref(), Some("3.12.10"));
+        assert_eq!(
+            pick("python", "3.12", python, None).as_deref(),
+            Some("3.12.10")
+        );
         let java = installed(&["openjdk-17.0.9+9", "openjdk-21.0.2+13"]);
         assert_eq!(
-            pick("java", "17", java.clone()).as_deref(),
+            pick("java", "17", java.clone(), None).as_deref(),
             Some("openjdk-17.0.9+9")
         );
+        // Without groups a prefix is compared as text.
+        assert_eq!(pick("java", "temurin-21.0.2", java.clone(), None), None);
+        // With groups `openjdk-` is Temurin and a bare spec means Temurin.
+        let groups = Groups {
+            default: "temurin".into(),
+            aliases: vec!["openjdk".into()],
+        };
+        let g = Some(&groups);
+        let mixed = installed(&["openjdk-17.0.9+9", "temurin-21.0.2+13", "zulu-21.0.5+11"]);
+        // An old `openjdk-21` pin runs the `temurin-21.x` it installs as.
         assert_eq!(
-            pick("java", "temurin-21.0.2", java).as_deref(),
-            Some("openjdk-21.0.2+13")
+            pick("java", "openjdk-21", mixed.clone(), g).as_deref(),
+            Some("temurin-21.0.2+13")
         );
+        // A `temurin-` spec finds an old `openjdk-` install.
+        assert_eq!(
+            pick("java", "temurin-17.0.9", mixed.clone(), g).as_deref(),
+            Some("openjdk-17.0.9+9")
+        );
+        // A bare `21` stays on Temurin even though zulu 21 is newer.
+        assert_eq!(
+            pick("java", "21", mixed.clone(), g).as_deref(),
+            Some("temurin-21.0.2+13")
+        );
+        assert_eq!(
+            pick("java", "zulu-21", mixed, g).as_deref(),
+            Some("zulu-21.0.5+11")
+        );
+        // Outdated/upgrade and picker marks: an alias of the same release is not newer.
+        assert!(same_version("openjdk-17.0.13+11", "temurin-17.0.13+11", g));
+        assert!(!same_version("openjdk-17.0.13+11", "zulu-17.0.13+11", g));
+        assert!(!same_version(
+            "openjdk-17.0.13+11",
+            "temurin-17.0.13+11",
+            None
+        ));
         // The build number is not a version component: 17+35 is 17.0.0 build 35.
         let java17 = installed(&[
             "openjdk-17+35",
@@ -265,15 +344,15 @@ mod tests {
             "openjdk-27+35",
         ]);
         assert_eq!(
-            pick("java", "17", java17.clone()).as_deref(),
+            pick("java", "17", java17.clone(), None).as_deref(),
             Some("openjdk-17.0.13+11")
         );
         assert_eq!(
-            pick("java", "*", java17.clone()).as_deref(),
+            pick("java", "*", java17.clone(), None).as_deref(),
             Some("openjdk-27+35")
         );
         assert_eq!(
-            pick("java", ">=17 <18", java17).as_deref(),
+            pick("java", ">=17 <18", java17, None).as_deref(),
             Some("openjdk-17.0.13+11")
         );
     }

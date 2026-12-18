@@ -13,6 +13,9 @@ pub const LOCK_OUT_OF_DATE: &str =
     ".avm.lock is out of date with the selected tools; run `avm plugin lock`";
 pub const LOCK_VERSION_REQUIRED: &str = "version required for {tool}";
 pub const LOCK_NO_MATCH: &str = "no {tool} version matches '{spec}'";
+pub const LOCK_GROUP_NO_MATCH: &str = "no '{group}' versions match '{spec}'";
+pub const LOCK_UNKNOWN_GROUP: &str =
+    "no '{group}' versions match '{spec}'; groups with matches: {groups}";
 
 pub const CONFIG_INVALID_ENV_KEY: &str = "invalid env key: {key}";
 pub const CONFIG_INVALID_JSON: &str = "invalid config json";

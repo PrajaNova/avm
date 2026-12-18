@@ -17,8 +17,8 @@ expect_contains "java in the project is 21" "$(cd "$P" && java -version 2>&1)" '
 expect_contains "javac in the project is 21" "$(cd "$P" && javac -version 2>&1)" "javac 21"
 
 log "java: JAVA_HOME"
-expect_contains "JAVA_HOME outside → a 17 JDK" "$(avm env | grep JAVA_HOME)" "openjdk-17"
-expect_contains "JAVA_HOME in project → a 21 JDK" "$(cd "$P" && avm env | grep JAVA_HOME)" "openjdk-21"
+expect_contains "JAVA_HOME outside → a 17 JDK" "$(avm env | grep JAVA_HOME)" "temurin-17"
+expect_contains "JAVA_HOME in project → a 21 JDK" "$(cd "$P" && avm env | grep JAVA_HOME)" "temurin-21"
 
 log "java: version files"
 mkdir -p "$W/jv" && echo "17" > "$W/jv/.java-version"

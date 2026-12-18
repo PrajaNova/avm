@@ -35,6 +35,15 @@ pub(crate) use plugin_handler::*;
 pub(crate) use plugin_list_handler::*;
 pub use plugin_manager::*;
 pub use process::PluginProcess;
+
+/// The installed protocol plugin's version groups for `tool` (cached per
+/// plugin build); `None` for ungrouped or missing plugins.
+pub fn groups_for(tool: &str) -> Option<avm_plugin_sdk::Groups> {
+    PluginRegistry::new()
+        .ok()?
+        .protocol_provider(tool)?
+        .groups()
+}
 use registry_service::*;
 pub use route::{is_installed_plugin, route, Route};
 use timeout::*;

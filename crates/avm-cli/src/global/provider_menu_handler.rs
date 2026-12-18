@@ -2,11 +2,11 @@
 use crate::common::state::load_state;
 use crate::common::ui;
 use crate::constants::msg::{self, fill};
-use crate::global::{cmd_provider_tool, print_provider_status, use_provider_version};
+use crate::global::{cmd_provider_tool, print_provider_status, use_exact_version};
 use crate::resolver::ResolvedConfig;
+use crate::version_files::same_version;
 use anyhow::Result;
 use avm_plugin_sdk::ToolProvider;
-use std::collections::HashSet;
 
 /// Bare `avm <plugin>` with no subcommand. In a TTY, show the next actions as a
 /// picker and chain into the chosen one by re-dispatching arg strings through
@@ -81,12 +81,15 @@ pub fn select_tool_version(
     provider: &dyn ToolProvider,
     versions: Vec<avm_plugin_sdk::ToolVersion>,
 ) -> Result<()> {
+    let Some(versions) = pick_group(provider_name, versions)? else {
+        ui::cancelled();
+        return Ok(());
+    };
     // One listing for the ✓ marks; asking `is_installed` per row would spawn a plugin per version.
-    let installed: HashSet<String> = provider
-        .installed_versions()
-        .unwrap_or_default()
-        .into_iter()
-        .collect();
+    let installed = provider.installed_versions().unwrap_or_default();
+    let groups = provider.groups();
+    // `same_version` so an `openjdk-` install marks its `temurin-` listing.
+    let same = |a: &str, b: &str| same_version(a, b, groups.as_ref());
     let selected_version = load_state()
         .ok()
         .and_then(|cfg| cfg.resolve_tool(provider_name))
@@ -94,9 +97,12 @@ pub fn select_tool_version(
     let labels: Vec<String> = versions
         .iter()
         .map(|v| {
-            let mark = if selected_version.as_deref() == Some(v.version.as_str()) {
+            let mark = if selected_version
+                .as_deref()
+                .is_some_and(|s| same(s, &v.version))
+            {
                 "●"
-            } else if installed.contains(&v.version) {
+            } else if installed.iter().any(|i| same(i, &v.version)) {
                 "✓"
             } else {
                 " "
@@ -116,6 +122,31 @@ pub fn select_tool_version(
     }
 }
 
+/// For grouped versions (JDK distributions), asks for the group and keeps only
+/// its versions; ungrouped or single-group lists pass through. `None` when cancelled.
+fn pick_group(
+    provider_name: &str,
+    versions: Vec<avm_plugin_sdk::ToolVersion>,
+) -> Result<Option<Vec<avm_plugin_sdk::ToolVersion>>> {
+    // First-seen order keeps the provider's default group on top.
+    let mut groups: Vec<String> = Vec::new();
+    for group in versions.iter().filter_map(|v| v.group.as_ref()) {
+        if !groups.contains(group) {
+            groups.push(group.clone());
+        }
+    }
+    if groups.len() < 2 {
+        return Ok(Some(versions));
+    }
+    let title = fill(msg::PROVIDER_GROUP_TITLE, &[("name", provider_name)]);
+    Ok(ui::select(&title, &groups)?.map(|i| {
+        versions
+            .into_iter()
+            .filter(|v| v.group.as_ref() == Some(&groups[i]))
+            .collect()
+    }))
+}
+
 /// Asks whether to use `version` locally or globally and applies it; does nothing when cancelled.
 pub fn confirm_tool_version_selection(
     provider_name: &str,
@@ -130,7 +161,7 @@ pub fn confirm_tool_version_selection(
         &[("name", provider_name), ("version", version)],
     );
     match ui::select(&title, &scopes)? {
-        Some(choice) => use_provider_version(provider_name, provider, version, choice == 1),
+        Some(choice) => use_exact_version(provider_name, provider, version, choice == 1),
         None => {
             ui::cancelled();
             Ok(())

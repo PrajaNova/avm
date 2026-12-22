@@ -103,6 +103,25 @@ pub(super) fn search_registry(keyword: &str) -> Result<Vec<(String, String)>> {
     Ok(matching(&load_registry()?, keyword))
 }
 
+/// Installs a single marketplace plugin if `spec` resolves to a release source.
+/// Returns `Ok(true)` when installed from the marketplace, or `Ok(false)` for non-release sources.
+pub(crate) fn install_marketplace_plugin(spec: &str) -> Result<bool> {
+    let Some(source) = resolve_plugin_source(spec)? else {
+        return Ok(false);
+    };
+    let plugin_manager = PluginRegistry::new()?;
+    crate::common::ui::info(fill(
+        msg::PLUGIN_FETCHING,
+        &[("name", &source.name), ("repo", &source.repo)],
+    ));
+    let version = install_from_marketplace(&source, &plugin_manager.plugin_dir())?;
+    crate::common::ui::info(fill(
+        msg::PLUGIN_INSTALLED,
+        &[("name", &source.name), ("version", &version)],
+    ));
+    Ok(true)
+}
+
 /// Pure matching behind `search_registry`.
 fn matching(registry: &Registry, keyword: &str) -> Vec<(String, String)> {
     let key = keyword.to_lowercase();

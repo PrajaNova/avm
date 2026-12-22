@@ -7,6 +7,8 @@ import {
   Copy,
 } from 'lucide-react';
 
+import { version } from '../../../package.json';
+
 export interface WalkthroughStep {
   id: string;
   stepNumber: string;
@@ -24,7 +26,7 @@ const DEMO_STEPS: WalkthroughStep[] = [
     label: 'Install avm',
     command: 'curl -fsSL https://raw.githubusercontent.com/prajanova/avm/main/install.sh | bash',
     comment: '# Install native precompiled avm binary into ~/.local/bin',
-    output: "Downloading avm-bin for darwin-arm64...\n✓ Installed /Users/dev/.local/bin/avm-bin\n✓ Created shims directory in ~/.avm/shims\n✓ Shell hook ready: eval \"$(avm shell-init)\"\n\navm v0.1.0-alpha successfully installed! Run 'avm --version' to verify.",
+    output: `Downloading avm-bin for darwin-arm64...\n✓ Installed /Users/dev/.local/bin/avm-bin\n✓ Created shims directory in ~/.avm/shims\n✓ Shell hook ready: eval "$(avm shell-init)"\n\navm v${version} successfully installed! Run 'avm --version' to verify.`,
     timing: '0.7s',
   },
   {
@@ -288,12 +290,12 @@ export const WalkthroughVideo: React.FC<WalkthroughVideoProps> = ({
               >
                 {isPlaying ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 fill-slate-950" />
+                    <Pause className="w-3.5 h-3.5 fill-current" />
                     <span>Pause</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 fill-slate-950" />
+                    <Play className="w-3.5 h-3.5 fill-current" />
                     <span>{currentStepIndex === steps.length - 1 ? 'Replay' : 'Resume'}</span>
                   </>
                 )}

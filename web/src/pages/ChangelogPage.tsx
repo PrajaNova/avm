@@ -109,7 +109,7 @@ export const ChangelogPage: React.FC = () => {
                       <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-accent/15 text-accent border border-accent/30">Latest</span>
                     )}
                     {r.version.includes('-') && (
-                      <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">Pre-release</span>
+                      <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-amber-500/15 text-ink border border-amber-500/40">Pre-release</span>
                     )}
                     {unreleased && (
                       <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-muted/50 text-secondary border border-line">Coming next</span>

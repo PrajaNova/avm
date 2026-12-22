@@ -56,13 +56,6 @@ export const Footer: React.FC = () => {
                   Changelog
                 </Link>
               </li>
-              {SEO_GUIDES.map((guide) => (
-                <li key={guide.slug}>
-                  <Link to={`/guides/${guide.slug}`} className="hover:text-accent transition-colors">
-                    {guide.title}
-                  </Link>
-                </li>
-              ))}
             </ul>
           </div>
 
@@ -87,17 +80,30 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Registry info */}
+          {/* Compare & Migrate */}
           <div className="space-y-2">
             <div className="font-mono text-ink font-semibold uppercase tracking-wider text-xs">
-              Registry Endpoint
+              Compare &amp; Migrate
             </div>
-            <p className="text-xs text-secondary">
-              avm CLI fetches plugins on-demand directly from raw GitHub file:
-            </p>
-            <div className="p-2.5 rounded-lg bg-surface border border-line font-mono text-xs text-accent break-all select-all">
-              https://raw.githubusercontent.com/PrajaNova/avm/main/registry.json
-            </div>
+            <ul className="space-y-1.5 font-mono text-xs">
+              <li>
+                <Link to="/docs/manage/comparison" className="hover:text-accent transition-colors">
+                  Compare vs mise, asdf &amp; proto
+                </Link>
+              </li>
+              <li>
+                <Link to="/docs/manage/lockfiles" className="hover:text-accent transition-colors">
+                  GitHub Action &amp; CI Lockfiles
+                </Link>
+              </li>
+              {SEO_GUIDES.map((guide) => (
+                <li key={guide.slug}>
+                  <Link to={`/guides/${guide.slug}`} className="hover:text-accent transition-colors">
+                    {guide.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
         </div>

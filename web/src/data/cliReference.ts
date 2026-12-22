@@ -4,10 +4,19 @@ export const CLI_COMMANDS: CliCommand[] = [
   // Core & Aliases
   {
     command: 'avm init',
+    args: '[--no-install]',
     category: 'Core',
-    description: 'Initializes an .avm.json configuration file and adds .avm.local.json to .gitignore in the current working directory.',
+    description: 'Initializes an .avm.json configuration file, adds .avm.local.json to .gitignore, and auto-installs missing first-party plugins and versions detected from existing version files (.nvmrc, .python-version, .java-version, .sdkmanrc, .tool-versions, package.json). Pass --no-install to only create .avm.json.',
     example: 'avm init',
     outputExample: '✓ Created .avm.json in current directory'
+  },
+  {
+    command: 'avm install',
+    args: '[--frozen]',
+    category: 'Core',
+    description: 'Detects and installs all project tools from .avm.json and existing version files (.nvmrc, .python-version, .java-version, .sdkmanrc, .tool-versions, package.json), automatically fetching missing first-party plugins when unlocked. Uses exact verified downloads when .avm.lock exists. Also avm -p install.',
+    example: 'avm install',
+    outputExample: '✓ Installed node 22.14.0'
   },
   {
     command: 'avm which',

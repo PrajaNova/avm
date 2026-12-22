@@ -3,6 +3,7 @@ import { version } from '../../../package.json';
 import { ASDF_SIDEBAR_CONFIG } from './docsNav';
 import { FEATURE_GUIDES } from './featureGuides';
 import { SEO_GUIDES } from './seoGuides';
+import { COMPETITOR_COMPARISONS } from './comparisons';
 
 export const SITE = 'https://getavm.dev';
 export const HOME_TITLE = 'AVM: Any Version Manager for Node.js, Java, Python and Android';
@@ -24,6 +25,13 @@ export const SEO_PAGES: PageSeo[] = [
   { path: '/', title: HOME_TITLE, description: HOME_DESC, inSitemap: true },
   { path: '/marketplace', title: 'AVM plugins: Node.js, Java, Python and Android SDK', description: 'Official AVM plugins for Node.js, Java (any JDK distribution), Python (CPython) and the Android SDK. Each lists supported platforms, lockfile support and its install command.', inSitemap: true },
   { path: '/changelog', title: 'AVM changelog and release notes', description: 'What changed in each AVM release: new commands, plugin updates and fixes.', inSitemap: true },
+  ...COMPETITOR_COMPARISONS.map((c) => ({
+    path: `/compare/${c.slug}`,
+    title: `AVM vs. ${c.name} — Head-to-head comparison`,
+    description: clip(c.summary),
+    inSitemap: true,
+  })),
+  { path: '/compare', title: 'AVM vs. nvm / fnm — Head-to-head comparison', description: clip(COMPETITOR_COMPARISONS[0].summary), canonical: `/compare/${COMPETITOR_COMPARISONS[0].slug}`, inSitemap: false },
   ...docs.map(({ id, text, link }) => {
     const guide = FEATURE_GUIDES[id];
     return { path: link, title: `${guide?.title ?? text} | AVM docs`, description: clip(guide?.intro ?? `${text}: AVM documentation for managing Node.js, Java, Python and Android SDK versions per project.`), inSitemap: true };

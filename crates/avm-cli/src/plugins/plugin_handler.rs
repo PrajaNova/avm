@@ -80,26 +80,13 @@ impl PluginCommands {
 fn cmd_plugin_install(specs: Vec<String>) -> Result<()> {
     let plugin_manager = PluginRegistry::new()?;
     for spec in specs {
-        match runtime::resolve_plugin_source(&spec)? {
-            Some(source) => {
-                ui::info(fill(
-                    PLUGIN_FETCHING,
-                    &[("name", &source.name), ("repo", &source.repo)],
-                ));
-                let version =
-                    runtime::install_from_marketplace(&source, &plugin_manager.plugin_dir())?;
-                ui::info(fill(
-                    PLUGIN_INSTALLED,
-                    &[("name", &source.name), ("version", &version)],
-                ));
-            }
-            // Not a release source: an asdf-style git URL or a local path.
-            None => {
-                ui::info(fill(PLUGIN_INSTALLING_FROM, &[("source", &spec)]));
-                plugin_manager.install_plugin(&spec)?;
-                ui::info(PLUGIN_INSTALLED_PLAIN);
-            }
+        if runtime::install_marketplace_plugin(&spec)? {
+            continue;
         }
+        // Not a release source: an asdf-style git URL or a local path.
+        ui::info(fill(PLUGIN_INSTALLING_FROM, &[("source", &spec)]));
+        plugin_manager.install_plugin(&spec)?;
+        ui::info(PLUGIN_INSTALLED_PLAIN);
     }
     Ok(())
 }

@@ -4,6 +4,8 @@ export default [
   index('routes/home.tsx'),
   route('marketplace', 'routes/marketplace.tsx'),
   route('marketplace/:name', 'routes/plugin.tsx'),
+  route('compare', 'routes/compare.tsx'),
+  route('compare/:tool', 'routes/compare.tsx'),
   route('docs/*', 'routes/docs.tsx'),
   route('guides/:slug', 'routes/guide.tsx'),
   route('changelog', 'routes/changelog.tsx'),

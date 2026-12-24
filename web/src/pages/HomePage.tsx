@@ -123,13 +123,13 @@ const FAQ_ITEMS = [
 export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
   <div>
     {/* Hero */}
-    <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:pb-24 lg:pt-20">
+    <section className="rise mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:pb-24 lg:pt-20">
       <div>
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-mono text-secondary">
+        <div className="badge-soft mb-5">
           <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
           <span>v{version} · Rust-native · MIT Open Source</span>
         </div>
-        <h1 className="mb-6 text-4xl font-semibold leading-[1.06] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[62px]">
+        <h1 className="mb-6 text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[62px]">
           One tool for runtimes, env vars, and{' '}
           <span className="text-accent">project commands.</span>
         </h1>
@@ -165,7 +165,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
             {VERSION_FILES.map((file) => (
               <span
                 key={file}
-                className="rounded border border-line bg-surface px-2 py-0.5 font-mono text-xs text-ink"
+                className="rounded-full bg-accent/10 px-2.5 py-0.5 font-mono text-xs text-accent"
               >
                 {file}
               </span>
@@ -176,7 +176,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
 
       {/* Hero unified config + live workflow preview */}
       <div className="min-w-0">
-        <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
+        <div className="glass overflow-hidden">
           <div className="flex items-center justify-between border-b border-line px-5 py-3 text-sm text-secondary">
             <span className="flex items-center gap-2 font-mono text-ink">
               <FileCode2 className="h-4 w-4 text-accent" aria-hidden="true" /> .avm.json
@@ -222,7 +222,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
     </section>
 
     {/* Install strip (Radix Tabs) */}
-    <section id="install" className="scroll-mt-20 border-y border-line bg-surface py-12">
+    <section id="install" className="scroll-mt-28 py-12">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
@@ -255,7 +255,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
         </h2>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
+        <div className="glass p-6 sm:p-8">
           <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
             <h3 className="text-lg font-semibold text-ink">Without AVM</h3>
             <span className="rounded bg-muted px-2.5 py-0.5 font-mono text-xs text-secondary">5+ separate tools</span>
@@ -269,7 +269,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
             ))}
           </ul>
         </div>
-        <div className="rounded-lg border border-accent/40 bg-surface p-6 shadow-sm sm:p-8">
+        <div className="glass border-accent/40 p-6 sm:p-8">
           <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
             <h3 className="text-lg font-semibold text-ink">With AVM</h3>
             <span className="rounded bg-accent/15 px-2.5 py-0.5 font-mono text-xs font-medium text-accent">
@@ -289,7 +289,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
     </section>
 
     {/* Interactive Workflow Showcase (Radix Tabs) */}
-    <section className="border-y border-line bg-surface py-20 lg:py-24">
+    <section className="py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-10 max-w-2xl">
           <p className="eyebrow mb-3">More than versions</p>
@@ -319,7 +319,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
     </section>
 
     {/* Runtimes + Ecosystem */}
-    <section className="border-y border-line bg-surface py-20">
+    <section className="py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
@@ -338,7 +338,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
             <Link
               key={runtime.id}
               to={`/marketplace/${runtime.id}`}
-              className="group flex flex-col justify-between rounded-lg border border-line bg-page p-6 transition-colors hover:border-accent"
+              className="glass lift group flex flex-col justify-between p-6"
             >
               <div>
                 <div className="mb-4 flex items-center justify-between">
@@ -356,9 +356,9 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
         </div>
 
         {/* Ecosystem compatibility strip so visitors know AVM isn't limited to 4 languages */}
-        <div className="mt-6 flex flex-col justify-between gap-4 rounded-lg border border-line bg-page p-6 sm:flex-row sm:items-center">
+        <div className="glass mt-6 flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
           <div className="flex items-start gap-4">
-            <span className="rounded-md bg-accent/15 p-2.5 text-accent">
+            <span className="rounded-xl bg-accent/10 p-2.5 text-accent">
               <Puzzle className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
@@ -397,7 +397,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
     </section>
 
     {/* Security, Lockfiles & Zero-Drift CI */}
-    <section className="border-y border-line bg-surface py-20 lg:py-24">
+    <section className="py-20 lg:py-24">
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <div>
           <ShieldCheck className="mb-4 h-7 w-7 text-accent" aria-hidden="true" />
@@ -441,13 +441,13 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
         </div>
 
         {/* GitHub Action card */}
-        <div className="overflow-hidden rounded-lg border border-line bg-page shadow-sm">
-          <div className="flex items-center justify-between border-b border-line bg-muted/50 px-5 py-3">
+        <div className="glass overflow-hidden">
+          <div className="flex items-center justify-between border-b border-line px-5 py-3">
             <span className="font-mono text-xs font-medium text-ink">.github/workflows/ci.yml</span>
             <button
               type="button"
               onClick={() => onCopy(CI_WORKFLOW_SNIPPET)}
-              className="inline-flex items-center gap-1.5 rounded border border-line bg-surface px-2.5 py-1 font-mono text-xs text-secondary transition-colors hover:border-accent hover:text-ink"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent/10 px-2.5 py-1 font-mono text-xs font-medium text-accent transition-colors hover:bg-accent/15"
             >
               <Copy className="h-3.5 w-3.5" aria-hidden="true" /> Copy YAML
             </button>
@@ -484,7 +484,7 @@ export const HomePage = ({ onCopy }: { onCopy: (text: string) => void }) => (
 
     {/* Final CTA */}
     <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-6 rounded-lg border border-line bg-surface p-8 sm:p-10">
+      <div className="glass flex flex-wrap items-center justify-between gap-6 p-10 sm:p-16">
         <div>
           <h2 className="mb-2 text-2xl font-semibold text-ink sm:text-3xl">
             Make your workspace feel settled.

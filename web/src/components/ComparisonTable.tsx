@@ -35,7 +35,7 @@ interface HeadToHeadTableProps {
  */
 export const HeadToHeadTable: React.FC<HeadToHeadTableProps> = ({ competitorName, rows }) => (
   <TooltipProvider>
-    <div className="w-full overflow-x-auto rounded-lg border border-line bg-surface shadow-sm">
+    <div className="glass w-full overflow-x-auto">
       <table className="w-full table-fixed border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-line bg-muted/70">
@@ -102,7 +102,7 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({
 
       {COMPETITOR_COMPARISONS.map((comp) => (
         <TabsContent key={comp.slug} value={comp.slug} className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface px-5 py-3.5">
+          <div className="glass flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
             <p className="max-w-2xl text-sm text-secondary">{comp.tagline}</p>
             <Link
               to={`/compare/${comp.slug}`}

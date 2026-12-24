@@ -14,7 +14,7 @@ export const TerminalInstallBox: React.FC<TerminalInstallBoxProps> = ({ onCopy }
   return (
     <Tabs
       defaultValue={INSTALL_METHODS[0].id}
-      className="w-full min-w-0 overflow-hidden rounded-lg border border-line bg-page shadow-sm"
+      className="glass w-full min-w-0 overflow-hidden"
     >
       <div className="border-b border-line bg-muted/40 p-2">
         <TabsList aria-label="Install method" className="w-full justify-start border-0 bg-transparent p-0">

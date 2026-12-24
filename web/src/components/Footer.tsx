@@ -5,9 +5,9 @@ import { version } from '../../../package.json';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="chrome border-t border-line bg-page text-secondary text-xs font-sans mt-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+    <footer className="text-secondary text-xs font-sans mt-20 px-4 sm:px-6 pt-8 pb-10">
+      <div className="max-w-6xl mx-auto">
+        <div className="glass p-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-6">
           
           {/* Brand Col */}
           <div className="space-y-3">
@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom banner */}
-        <div className="border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary font-mono">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary font-mono">
           <div>
             &copy; {new Date().getFullYear()} PrajaNova. All rights reserved.
           </div>

@@ -127,7 +127,7 @@ export const WorkflowShowcase: React.FC<WorkflowShowcaseProps> = ({ onCopy }) =>
 
       {SCENARIOS.map((scenario) => (
         <TabsContent key={scenario.id} value={scenario.id}>
-          <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
+          <div className="glass overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-6 py-4">
               <p className="max-w-2xl text-sm text-secondary">{scenario.summary}</p>
               <button

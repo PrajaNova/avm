@@ -200,7 +200,7 @@ export const SearchDialog: React.FC = () => {
         <button
           type="button"
           aria-label="Search documentation and commands"
-          className="inline-flex min-h-10 items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-secondary transition-colors hover:border-accent hover:text-ink"
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-line bg-surface/60 px-3 py-1.5 text-sm text-secondary transition-colors hover:border-accent hover:text-ink"
         >
           <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="hidden md:inline">Search docs…</span>
@@ -214,7 +214,7 @@ export const SearchDialog: React.FC = () => {
         <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed left-1/2 top-[12vh] z-50 w-[min(92vw,38rem)] -translate-x-1/2 overflow-hidden rounded-lg border border-line bg-surface shadow-xl focus:outline-none"
+          className="fixed left-1/2 top-[12vh] z-50 w-[min(92vw,38rem)] -translate-x-1/2 overflow-hidden rounded-3xl border border-line bg-surface shadow-xl focus:outline-none"
         >
           <Dialog.Title className="sr-only">Search AVM documentation and commands</Dialog.Title>
 

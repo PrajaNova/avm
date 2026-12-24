@@ -59,7 +59,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ comparison, onCopy }) 
 
       {/* Honest decision guide */}
       <section className="mb-12 grid gap-6 md:grid-cols-2">
-        <div className="rounded-lg border border-accent/40 bg-surface p-6">
+        <div className="glass border-accent/40 p-6">
           <h2 className="mb-4 text-lg font-semibold text-ink">When to choose AVM</h2>
           <ul className="space-y-3 text-sm text-ink">
             {comparison.pickAvm.map((point) => (
@@ -70,7 +70,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ comparison, onCopy }) 
             ))}
           </ul>
         </div>
-        <div className="rounded-lg border border-line bg-surface p-6">
+        <div className="glass p-6">
           <h2 className="mb-4 text-lg font-semibold text-ink">When to stick with {comparison.name}</h2>
           <ul className="space-y-3 text-sm text-secondary">
             {comparison.pickOther.map((point) => (
@@ -84,7 +84,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ comparison, onCopy }) 
       </section>
 
       {/* Quick migration card */}
-      <section className="mb-12 overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
+      <section className="glass mb-12 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3.5">
           <div className="flex items-center gap-2 text-sm font-medium text-ink">
             <Terminal className="h-4 w-4 text-accent" aria-hidden="true" />

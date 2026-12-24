@@ -77,7 +77,7 @@ export const ChangelogPage: React.FC = () => {
       </div>
 
       {failed && (
-        <div className="p-5 rounded-lg bg-surface/60 border border-line text-sm text-secondary">
+        <div className="glass p-5 text-sm text-secondary">
           Couldn't load the changelog right now. Read it on{' '}
           <a href={CHANGELOG_SOURCE} target="_blank" rel="noreferrer" className="text-accent hover:underline">GitHub</a>.
         </div>
@@ -88,7 +88,7 @@ export const ChangelogPage: React.FC = () => {
         <div className="flex gap-10">
           {/* Version index */}
           <nav className="hidden lg:block w-48 shrink-0">
-            <div className="sticky top-24 space-y-1 text-sm font-mono">
+            <div className="sticky top-28 space-y-1 text-sm font-mono">
               {releases.map((r) => (
                 <a key={r.version} href={`#${anchor(r.version)}`} onClick={(e) => { e.preventDefault(); document.getElementById(anchor(r.version))?.scrollIntoView({ behavior: 'smooth' }); }}
                   className="block px-3 py-1.5 rounded-lg text-secondary hover:text-ink hover:bg-surface">
@@ -102,7 +102,7 @@ export const ChangelogPage: React.FC = () => {
             {releases.map((r) => {
               const unreleased = r.version === 'Unreleased';
               return (
-                <section key={r.version} id={anchor(r.version)} className="scroll-mt-24 rounded-lg bg-surface/50 border border-line p-6 sm:p-8">
+                <section key={r.version} id={anchor(r.version)} className="glass scroll-mt-24 p-6 sm:p-8">
                   <header className="flex flex-wrap items-center gap-3 mb-6">
                     <h2 className="text-2xl font-bold text-ink font-mono">{unreleased ? 'Unreleased' : `v${r.version}`}</h2>
                     {r.version === latest && (

@@ -9,7 +9,7 @@ export function FeatureGuideView({ guide, onCopy }: { guide: FeatureGuide; onCop
         <p className="text-secondary leading-relaxed max-w-3xl">{guide.intro}</p>
       </header>
       {guide.sections.map((section) => (
-        <section key={section.title} className="rounded-lg bg-surface/50 border border-line p-5 sm:p-7 space-y-4">
+        <section key={section.title} className="glass p-5 sm:p-7 space-y-4">
           <h2 className="text-xl font-bold text-ink">{section.title}</h2>
           {section.paragraphs.map((paragraph) => <p key={paragraph} className="text-sm text-secondary leading-relaxed">{paragraph}</p>)}
           {section.code && (

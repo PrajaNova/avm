@@ -175,7 +175,7 @@ export const WalkthroughVideo: React.FC<WalkthroughVideoProps> = ({
 
   return (
     <div className={className || "w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-20"}>
-      <div className="rounded-lg border border-line/80 bg-surface/90 shadow-sm overflow-hidden backdrop-blur-xl">
+      <div className="glass overflow-hidden">
         
         {/* Top Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/80 px-4 sm:px-6 py-3.5 bg-page/70">

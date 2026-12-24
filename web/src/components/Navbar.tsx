@@ -11,7 +11,7 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Sticky site navigation bar with Radix Cmd+K search, theme switcher, and mobile drawer.
+ * Floating glass navigation pill (prajanova.com style) with Cmd+K search, theme switcher, and mobile drawer.
  */
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -31,13 +31,13 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="chrome sticky top-0 z-40 border-b border-line bg-page/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:h-[76px] sm:px-8">
+    <header className="sticky top-3 z-40 mx-3 mt-3">
+      <div className="glass mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link to="/" aria-label="AVM home" className="flex items-center gap-3 text-ink">
-          <span className="rounded-md bg-accent p-2 text-on-accent sm:p-1.5">
-            <Terminal className="h-6 w-6 sm:h-5 sm:w-5" aria-hidden="true" />
+          <span className="rounded-xl bg-accent-solid p-1.5 text-white">
+            <Terminal className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="text-3xl font-bold tracking-tight sm:text-2xl">
+          <span className="text-2xl font-bold tracking-tight">
             avm<span className="text-accent">.</span>
           </span>
         </Link>
@@ -49,7 +49,7 @@ export const Navbar = () => {
               to={item.to}
               end={item.to !== '/docs'}
               className={({ isActive }) =>
-                isActive ? 'font-medium text-accent' : 'text-secondary hover:text-ink'
+                isActive ? 'font-semibold text-accent' : 'font-medium text-ink hover:text-accent transition-colors'
               }
             >
               {item.label}
@@ -79,7 +79,7 @@ export const Navbar = () => {
             type="button"
             aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
             onClick={toggleTheme}
-            className="rounded-md p-2.5 hover:bg-muted"
+            className="rounded-xl p-2.5 hover:bg-accent/10"
           >
             {dark ? (
               <Sun className="h-5 w-5" aria-hidden="true" />
@@ -92,7 +92,7 @@ export const Navbar = () => {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="rounded-md p-2.5 hover:bg-muted lg:hidden"
+            className="rounded-xl bg-accent/10 p-2.5 text-accent lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-6 w-6" aria-hidden="true" />
@@ -104,7 +104,7 @@ export const Navbar = () => {
       </div>
 
       {mobileMenuOpen && (
-        <nav aria-label="Mobile navigation" className="flex flex-col border-t border-line bg-surface px-5 py-3 lg:hidden">
+        <nav aria-label="Mobile navigation" className="glass mx-auto mt-2 flex max-w-6xl flex-col px-5 py-3 lg:hidden">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}

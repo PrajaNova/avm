@@ -62,7 +62,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({ onCopy }) => {
         {/* Plugin Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {filteredPlugins.map((plugin) => (
-            <article key={plugin.name} className="group relative rounded-lg bg-surface border border-line hover:border-accent p-6 flex flex-col justify-between transition-colors">
+            <article key={plugin.name} className="glass lift group relative p-6 flex flex-col justify-between transition-colors">
               <div>
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
@@ -95,7 +95,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({ onCopy }) => {
 
         {/* Empty state if search returned 0 */}
         {filteredPlugins.length === 0 && (
-          <div className="text-center py-16 bg-surface/40 rounded-lg border border-line mb-12">
+          <div className="glass text-center py-16 mb-12">
             <Package className="w-12 h-12 text-secondary mx-auto mb-3" />
             <h3 className="text-lg font-bold text-ink mb-1">No matching plugins found</h3>
             <p className="text-sm text-secondary max-w-sm mx-auto mb-4">

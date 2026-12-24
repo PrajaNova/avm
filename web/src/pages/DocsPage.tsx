@@ -39,11 +39,11 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
   const nextPage = pageIndex < ALL_PAGES.length - 1 ? ALL_PAGES[pageIndex + 1] : null;
 
   return (
-    <div className="min-h-screen bg-page text-ink flex flex-col antialiased">
+    <div className="min-h-screen text-ink flex flex-col antialiased">
       
       <a href="#docs-content" onClick={(event) => { event.preventDefault(); document.getElementById('docs-content')?.focus(); }} className="sr-only focus:not-sr-only focus:p-4 focus:text-accent">Skip documentation navigation</a>
       {/* Mobile Bar */}
-      <div className="lg:hidden sticky top-14 z-30 bg-page/95 backdrop-blur-md border-b border-line px-4 py-3 flex items-center justify-between">
+      <div className="glass lg:hidden sticky top-[5.25rem] z-30 mx-3 mt-2 rounded-2xl px-4 py-3 flex items-center justify-between">
         <button
           onClick={() => setIsMobileMenuOpen(true)}
           className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-line text-xs font-mono text-secondary hover:text-ink"
@@ -105,7 +105,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
               </nav>
 
               {/* Motivation */}
-              <div className="rounded-lg bg-surface/50 border border-line p-6 sm:p-8 space-y-4">
+              <div className="glass p-6 sm:p-8 space-y-4">
                 <h2 className="text-xl font-bold text-ink">Why avm?</h2>
                 <p className="text-sm text-secondary leading-relaxed">
                   Version managers like <em>nvm</em> and <em>rbenv</em> rely on shell scripts, and most tools split their state across fragmented configuration files (<code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">.tool-versions</code>, <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">.nvmrc</code>, <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">.ruby-version</code>).
@@ -135,21 +135,21 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
               <div className="space-y-4">
                 <h2 className="text-xl font-bold text-ink">Core Capabilities</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-5 rounded-lg bg-surface/60 border border-line">
+                  <div className="glass p-5">
                     <Package className="w-5 h-5 text-accent mb-2" />
                     <h4 className="font-bold text-ink text-sm mb-1">Plugin Marketplace</h4>
                     <p className="text-xs text-secondary">
                       Native executables fetched on demand directly from GitHub Releases.
                     </p>
                   </div>
-                  <div className="p-5 rounded-lg bg-surface/60 border border-line">
+                  <div className="glass p-5">
                     <Terminal className="w-5 h-5 text-accent mb-2" />
                     <h4 className="font-bold text-ink text-sm mb-1">Static PATH Shims</h4>
                     <p className="text-xs text-secondary">
                       Commands resolve the selected runtime when invoked, including from IDEs.
                     </p>
                   </div>
-                  <div className="p-5 rounded-lg bg-surface/60 border border-line">
+                  <div className="glass p-5">
                     <FileJson className="w-5 h-5 text-accent mb-2" />
                     <h4 className="font-bold text-ink text-sm mb-1">Unified Config</h4>
                     <p className="text-xs text-secondary">
@@ -174,7 +174,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
               </div>
 
               {/* Installation Methods */}
-              <div className="rounded-lg bg-surface/50 border border-line p-6 sm:p-8 space-y-6">
+              <div className="glass p-6 sm:p-8 space-y-6">
                 <div>
                   <h2 className="text-xl font-bold text-ink mb-1">1. Install avm CLI</h2>
                   <p className="text-xs sm:text-sm text-secondary">
@@ -191,7 +191,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
               </div>
 
               {/* Quickstart 5 commands */}
-              <div className="rounded-lg bg-surface/40 border border-line p-6 sm:p-8 space-y-4">
+              <div className="glass p-6 sm:p-8 space-y-4">
                 <h2 className="text-xl font-bold text-ink">2. Quickstart in 60 Seconds</h2>
                 <p className="text-xs sm:text-sm text-secondary">
                   Run these 5 simple commands inside any directory to pin tools and configure aliases:
@@ -246,7 +246,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
               {/* Supported Shells */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {SHELL_SETUP_GUIDE.map((item) => (
-                  <div key={item.shell} className="p-5 rounded-lg bg-surface/60 border border-line flex flex-col justify-between">
+                  <div key={item.shell} className="glass p-5 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <span className="font-mono text-sm font-bold text-accent uppercase">{item.shell}</span>
@@ -281,7 +281,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
                 </p>
               </div>
 
-              <div className="rounded-lg bg-surface/60 border border-line p-6 sm:p-8 space-y-4">
+              <div className="glass p-6 sm:p-8 space-y-4">
                 <h2 className="text-xl font-bold text-ink">Hierarchical Precedence</h2>
                 <div className="space-y-3 text-xs sm:text-sm">
                   <div className="p-4 rounded-lg bg-page border border-line flex items-start gap-3">
@@ -323,22 +323,22 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
+                <div className="glass p-5 space-y-2">
                   <div className="text-accent font-bold">avm plugin install &lt;name&gt;</div>
                   <div className="text-secondary font-sans text-xs">Downloads the precompiled plugin binary from its GitHub release. Also takes owner/repo.</div>
                   <pre className="p-2.5 rounded bg-page text-secondary mt-2 overflow-x-auto">{"$ avm plugin install node"}</pre>
                 </div>
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
+                <div className="glass p-5 space-y-2">
                   <div className="text-accent font-bold">avm plugin search &lt;keyword&gt;</div>
                   <div className="text-secondary font-sans text-xs">Finds first-party plugins and GitHub repos tagged avm-plugin.</div>
                   <pre className="p-2.5 rounded bg-page text-secondary mt-2 overflow-x-auto">{"$ avm plugin search java"}</pre>
                 </div>
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
+                <div className="glass p-5 space-y-2">
                   <div className="text-accent font-bold">avm plugin install &lt;name&gt;</div>
                   <div className="text-secondary font-sans text-xs">Run again on an installed plugin to fetch its latest release.</div>
                   <pre className="p-2.5 rounded bg-page text-secondary mt-2 overflow-x-auto">{"$ avm plugin install java"}</pre>
                 </div>
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
+                <div className="glass p-5 space-y-2">
                   <div className="text-accent font-bold">avm plugin uninstall &lt;name&gt;</div>
                   <div className="text-secondary font-sans text-xs">Removes the installed plugin; managed runtime versions are separate.</div>
                   <pre className="p-2.5 rounded bg-page text-secondary mt-2 overflow-x-auto">{"$ avm plugin uninstall ruby"}</pre>
@@ -359,7 +359,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
                 </p>
               </div>
 
-              <div className="rounded-lg bg-surface/60 border border-line p-6 sm:p-8 space-y-6 font-mono text-xs">
+              <div className="glass p-6 sm:p-8 space-y-6 font-mono text-xs">
                 <div>
                   <span className="text-accent font-bold text-sm block mb-1">1. Browse Available Releases</span>
                   <p className="text-secondary font-sans text-xs mb-2">Queries upstream indices directly without cloning heavy repositories:</p>
@@ -405,7 +405,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-3">
+                <div className="glass p-5 space-y-3">
                   <h4 className="text-accent font-bold text-sm font-sans">Explicit Project Aliases</h4>
                   <pre className="p-3 rounded-lg bg-page text-secondary overflow-x-auto">{"$ avm alias add dev \"pnpm run dev --port 3000\"\n$ avm alias add release 'npm run release $1'"}</pre>
                   <p className="text-secondary font-sans text-xs">
@@ -413,7 +413,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-3">
+                <div className="glass p-5 space-y-3">
                   <h4 className="text-accent font-bold text-sm font-sans">Auto package.json Script Discovery</h4>
                   <pre className="p-3 rounded-lg bg-page text-secondary overflow-x-auto">{"$ avm test\n$ avm build\n$ avm lint"}</pre>
                   <p className="text-secondary font-sans text-xs">
@@ -436,7 +436,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onCopy }) => {
                 </p>
               </div>
 
-              <div className="rounded-lg bg-surface/50 border border-line p-6 sm:p-8 space-y-4 text-sm text-secondary">
+              <div className="glass p-6 sm:p-8 space-y-4 text-sm text-secondary">
                 <h2 className="text-xl font-bold text-ink">Precedence (nearest directory wins)</h2>
                 <ol className="list-decimal pl-5 space-y-1.5">
                   <li><code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">.avm.json</code> <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">tools</code> merged from parent and child layers (including profiles and personal overrides)</li>
@@ -471,7 +471,7 @@ tool 'node': 20.11.1 (from ./.nvmrc)`}</pre>
                 </p>
               </div>
 
-              <div className="rounded-lg bg-surface/50 border border-line p-6 sm:p-8 space-y-4 text-sm text-secondary">
+              <div className="glass p-6 sm:p-8 space-y-4 text-sm text-secondary">
                 <h2 className="text-xl font-bold text-ink">Trusting a project</h2>
                 <p>
                   A project's <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">.avm.json</code> aliases and <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">env</code>, and its <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">.env</code> files, run with your privileges and reach every shimmed <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">node</code>/<code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">java</code>. So avm ignores them until you trust that exact file content. Tool pins only pick a version and always apply.
@@ -487,7 +487,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                 </ul>
               </div>
 
-              <div className="rounded-lg bg-surface/50 border border-line p-6 sm:p-8 space-y-4 text-sm text-secondary">
+              <div className="glass p-6 sm:p-8 space-y-4 text-sm text-secondary">
                 <h2 className="text-xl font-bold text-ink">Verified downloads</h2>
                 <ul className="space-y-1.5 list-disc pl-5">
                   <li><strong className="text-ink">Plugins:</strong> <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">avm plugin install</code> checks the archive against the release's <code className="text-accent font-mono text-xs bg-page px-1 py-0.5 rounded">checksums.txt</code> before extracting. A mismatch aborts with nothing installed.</li>
@@ -518,7 +518,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
+                <div className="glass p-5 space-y-2">
                   <h4 className="font-bold text-ink text-sm">Supported Operating Systems</h4>
                   <ul className="space-y-1 text-secondary font-mono text-xs">
                     <li>&bull; macOS (Apple Silicon arm64; Intel Macs are not supported)</li>
@@ -526,7 +526,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                     <li>&bull; Windows x64 with PowerShell, cmd.exe forwarding and native plugins</li>
                   </ul>
                 </div>
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
+                <div className="glass p-5 space-y-2">
                   <h4 className="font-bold text-ink text-sm">Runtime Dependencies</h4>
                   <p className="text-secondary text-xs">
                     <strong className="text-accent">No language runtime required.</strong> Plugin installs use host tools such as curl and tar; Android also needs a JDK (and unzip on Unix). No Node.js, Python, Ruby, or GCC is required to run the core <code className="font-mono text-accent">avm-bin</code>.
@@ -548,7 +548,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                 </p>
               </div>
 
-              <div className="p-6 rounded-lg bg-surface/60 border border-line space-y-4">
+              <div className="glass p-6 space-y-4">
                 <h2 className="text-lg font-bold text-ink flex items-center gap-2">
                   <Cpu className="w-5 h-5 text-accent" />
                   <span>Typed Wire Protocol Commands</span>
@@ -574,7 +574,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                   </div>
                 </div>
               </div>
-              <section className="rounded-lg bg-surface/50 border border-line p-6 space-y-4 text-sm text-secondary">
+              <section className="glass p-6 space-y-4 text-sm text-secondary">
                 <h2 className="text-xl font-bold text-ink">Discovery and plugin development</h2>
                 <p>All native providers use the same protocol: bundled executables beside avm-bin, then user-installed plugins, then the permanent legacy asdf adapter. No provider implementation is linked into the CLI.</p>
                 <p>Additional query verbs are is-installed and installed-versions. Optional resolve and install-locked verbs provide exact download metadata and checksum-verified installs. Native plugins can also expose custom commands, such as android avd.</p>
@@ -619,7 +619,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                   { q: 'Where are plugins downloaded and installed?', a: 'Plugins are stored in ~/.avm/plugins/avm-plugin-<name>, while downloaded runtimes reside in ~/.avm/tools/<name>/<version>.' },
                   { q: 'What happens if a requested tool version is not installed?', a: 'Plain shimmed commands warn and fall back to a system binary when available. avm exec and avm run --with install missing runtimes automatically; --no-install fails if no installed version matches.' },
                 ].map((item, idx) => (
-                  <div key={idx} className="p-5 rounded-lg bg-surface/60 border border-line">
+                  <div key={idx} className="glass p-5">
                     <h4 className="font-bold text-ink text-base mb-2">{item.q}</h4>
                     <p className="text-secondary leading-relaxed text-xs sm:text-sm">{item.a}</p>
                   </div>
@@ -641,12 +641,12 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
               </div>
 
               <div className="space-y-4 font-mono text-xs">
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
+                <div className="glass p-5 space-y-2">
                   <h4 className="font-bold text-ink font-sans text-sm">1. Check Active Environment Variables</h4>
                   <pre className="p-3 rounded-lg bg-page text-accent overflow-x-auto">{"$ avm env"}</pre>
                   <p className="text-secondary font-sans text-xs">Prints exact exported variables including JAVA_HOME, ANDROID_HOME, and PATH order.</p>
                 </div>
-                <div className="p-5 rounded-lg bg-surface/60 border border-line space-y-2">
+                <div className="glass p-5 space-y-2">
                   <h4 className="font-bold text-ink font-sans text-sm">2. Verify Shim Resolution</h4>
                   <pre className="p-3 rounded-lg bg-page text-accent overflow-x-auto">{"$ which node\n$ which java\n$ which adb"}</pre>
                   <p className="text-secondary font-sans text-xs">Should point to ~/.avm/shims/&lt;binary&gt;.</p>
@@ -667,7 +667,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                 </p>
               </div>
 
-              <div className="p-6 rounded-lg bg-surface/60 border border-line space-y-4 font-mono text-xs">
+              <div className="glass p-6 space-y-4 font-mono text-xs">
                 <span className="text-ink font-bold text-sm font-sans">Build from Source</span>
                 <pre className="p-4 rounded-lg bg-page text-secondary border border-line overflow-x-auto">{"$ git clone https://github.com/PrajaNova/avm.git\n$ cd avm\n$ cargo check\n$ cargo test\n$ cargo build --release"}</pre>
               </div>
@@ -686,7 +686,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
                 </p>
               </div>
 
-              <div className="p-6 rounded-lg bg-surface/60 border border-line space-y-4">
+              <div className="glass p-6 space-y-4">
                 <h4 className="text-base font-bold text-ink">Submitting Documentation Changes</h4>
                 <p className="text-xs sm:text-sm text-secondary leading-relaxed">
                   Fork <a href="https://github.com/PrajaNova/avm" target="_blank" rel="noreferrer" className="text-accent underline">PrajaNova/avm</a>, improve the documentation or guide files, and open a Pull Request!
@@ -701,7 +701,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
             {prevPage ? (
               <button
                 onClick={() => navigate(prevPage.link)}
-                className="flex-1 flex flex-col items-start p-4 rounded-lg bg-surface/50 hover:bg-surface border border-line hover:border-line transition-all group text-left"
+                className="glass flex-1 flex flex-col items-start p-4 lift group text-left"
               >
                 <div className="flex items-center gap-1.5 text-xs font-mono text-secondary group-hover:text-accent mb-1">
                   <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
@@ -718,7 +718,7 @@ $ avm trust --revoke   # stop trusting this directory`}</pre>
             {nextPage && (
               <button
                 onClick={() => navigate(nextPage.link)}
-                className="flex-1 flex flex-col items-end p-4 rounded-lg bg-surface/50 hover:bg-surface border border-line hover:border-line transition-all group text-right"
+                className="glass flex-1 flex flex-col items-end p-4 lift group text-right"
               >
                 <div className="flex items-center gap-1.5 text-xs font-mono text-secondary group-hover:text-accent mb-1">
                   <span>Next page</span>

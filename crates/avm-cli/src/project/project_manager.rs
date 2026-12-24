@@ -1,14 +1,24 @@
-//! Project manager: config and install lifecycle (`init`, `trust`).
+//! Project manager: config and install lifecycle (`init`, `install`, `trust`).
 use crate::common::manager::Manager;
-use crate::project::{cmd_init, cmd_trust};
+use crate::project::{cmd_init, cmd_install, cmd_trust};
 use crate::run::task::{Cmd, Task};
 use clap::{Args, Subcommand};
 use std::path::PathBuf;
 
 #[derive(Subcommand)]
 pub enum ProjectManager {
-    /// Create a local .avm.json config file.
-    Init,
+    /// Create a local .avm.json config file and install tools detected from existing version files.
+    Init {
+        /// Skip auto-installing detected plugins and tool versions.
+        #[arg(long)]
+        no_install: bool,
+    },
+    /// Install project tools (auto-installing missing first-party plugins when unlocked).
+    Install {
+        /// Require an up-to-date lockfile with downloads for this platform.
+        #[arg(long)]
+        frozen: bool,
+    },
     /// Trust a project's .avm.json and .env so their aliases and env apply.
     Trust(TrustArgs),
 }
@@ -28,7 +38,8 @@ pub struct TrustArgs {
 impl Manager for ProjectManager {
     fn into_command(self) -> Cmd {
         match self {
-            Self::Init => Task::cmd(cmd_init),
+            Self::Init { no_install } => Task::cmd(move || cmd_init(no_install)),
+            Self::Install { frozen } => Task::cmd(move || cmd_install(frozen)),
             Self::Trust(args) => Task::cmd(move || cmd_trust(args)),
         }
     }

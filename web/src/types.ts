@@ -25,3 +25,12 @@ export interface ComparisonItem {
   mise: string;
   proto: string;
 }
+
+export interface StackComparisonItem {
+  feature: string;
+  avm: string;
+  nvmFnm: string;
+  volta: string;
+  sdkman: string;
+  pyenvDirenv: string;
+}

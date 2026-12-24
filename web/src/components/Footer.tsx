@@ -5,9 +5,9 @@ import { version } from '../../../package.json';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="chrome border-t border-line bg-page text-secondary text-xs font-sans mt-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+    <footer className="text-secondary text-xs font-sans mt-20 px-4 sm:px-6 pt-8 pb-10">
+      <div className="max-w-6xl mx-auto">
+        <div className="glass p-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-6">
           
           {/* Brand Col */}
           <div className="space-y-3">
@@ -56,13 +56,6 @@ export const Footer: React.FC = () => {
                   Changelog
                 </Link>
               </li>
-              {SEO_GUIDES.map((guide) => (
-                <li key={guide.slug}>
-                  <Link to={`/guides/${guide.slug}`} className="hover:text-accent transition-colors">
-                    {guide.title}
-                  </Link>
-                </li>
-              ))}
             </ul>
           </div>
 
@@ -87,23 +80,36 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Registry info */}
+          {/* Compare & Migrate */}
           <div className="space-y-2">
             <div className="font-mono text-ink font-semibold uppercase tracking-wider text-xs">
-              Registry Endpoint
+              Compare &amp; Migrate
             </div>
-            <p className="text-xs text-secondary">
-              avm CLI fetches plugins on-demand directly from raw GitHub file:
-            </p>
-            <div className="p-2.5 rounded-lg bg-surface border border-line font-mono text-xs text-accent break-all select-all">
-              https://raw.githubusercontent.com/PrajaNova/avm/main/registry.json
-            </div>
+            <ul className="space-y-1.5 font-mono text-xs">
+              <li>
+                <Link to="/docs/manage/comparison" className="hover:text-accent transition-colors">
+                  Compare vs mise, asdf &amp; proto
+                </Link>
+              </li>
+              <li>
+                <Link to="/docs/manage/lockfiles" className="hover:text-accent transition-colors">
+                  GitHub Action &amp; CI Lockfiles
+                </Link>
+              </li>
+              {SEO_GUIDES.map((guide) => (
+                <li key={guide.slug}>
+                  <Link to={`/guides/${guide.slug}`} className="hover:text-accent transition-colors">
+                    {guide.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
         </div>
 
         {/* Bottom banner */}
-        <div className="border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary font-mono">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary font-mono">
           <div>
             &copy; {new Date().getFullYear()} PrajaNova. All rights reserved.
           </div>

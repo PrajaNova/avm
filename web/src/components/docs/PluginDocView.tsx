@@ -100,7 +100,7 @@ export const PluginDocView: React.FC<PluginDocViewProps> = ({
       )}
 
       {/* Quick Install Bar */}
-      <div className="rounded-lg bg-surface/60 border border-line p-6 sm:p-7">
+      <div className="glass p-6 sm:p-7">
         <h3 className="text-base font-bold text-ink mb-2 flex items-center gap-2">
           <Package className="w-4 h-4 text-accent" />
           <span>Quick Installation</span>
@@ -129,7 +129,7 @@ export const PluginDocView: React.FC<PluginDocViewProps> = ({
             <span>Key Commands</span>
           </div>
 
-          <div className="rounded-lg border border-line overflow-x-auto bg-surface/40">
+          <div className="glass overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-line bg-page/80 font-mono text-secondary">
@@ -166,7 +166,7 @@ export const PluginDocView: React.FC<PluginDocViewProps> = ({
 
       {/* Environment Injections */}
       {meta && (
-        <div className="rounded-lg bg-surface/50 border border-line p-6 sm:p-7">
+        <div className="glass p-6 sm:p-7">
           <h3 className="text-base font-bold text-ink mb-2 flex items-center gap-2">
             <Cpu className="w-4 h-4 text-accent" />
             <span>Environment Variable Injections</span>
@@ -190,7 +190,7 @@ export const PluginDocView: React.FC<PluginDocViewProps> = ({
       )}
 
       {cleanName === 'android' && (
-        <section className="rounded-lg bg-surface/50 border border-line p-6 space-y-4 text-sm text-secondary">
+        <section className="glass p-6 space-y-4 text-sm text-secondary">
           <h2 className="text-xl font-bold text-ink">SDK setup and overrides</h2>
           <p>Install a JDK first, then select an installed SDK with <code>avm android use 34</code>. AVD commands operate on that selected SDK. Raw adb, sdkmanager, avdmanager and emulator commands are also available through shims.</p>
           <p>ANDROID_BUILD_TOOLS_VERSION overrides the build-tools selection. ANDROID_SYSTEM_IMAGE_API selects a system-image API ID. For a custom command-line tools build, set both ANDROID_CMDLINE_TOOLS_BUILD and ANDROID_CMDLINE_TOOLS_SHA256.</p>
@@ -199,7 +199,7 @@ export const PluginDocView: React.FC<PluginDocViewProps> = ({
         </section>
       )}
       {cleanName === 'node' && (
-        <section className="rounded-lg bg-surface/50 border border-line p-6 space-y-4 text-sm text-secondary">
+        <section className="glass p-6 space-y-4 text-sm text-secondary">
           <h2 className="text-xl font-bold text-ink">Scripts and global npm commands</h2>
           <p>Scripts from the current directory’s package.json are available as aliases. Package-manager detection checks Bun lockfiles, then pnpm-lock.yaml, then yarn.lock, and otherwise uses npm. Explicit project aliases win over discovered scripts.</p>
           <p>Global package executables remain reachable through the globally selected Node installation when a project selects another version. Successful package-manager installs regenerate shims; run <code>avm shims install</code> if a command is missing.</p>
@@ -229,7 +229,7 @@ export const PluginDocView: React.FC<PluginDocViewProps> = ({
 
       {/* Feature Highlights */}
       {meta && (
-        <div className="rounded-lg bg-surface/30 border border-line p-6 sm:p-7 space-y-3">
+        <div className="glass p-6 sm:p-7 space-y-3">
           <h3 className="text-base font-bold text-ink">Features & Highlights</h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-secondary">
             {meta.highlights.map((highlight, idx) => (

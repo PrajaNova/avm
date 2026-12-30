@@ -1,4 +1,4 @@
-import { ComparisonItem } from '../types';
+import { ComparisonItem, StackComparisonItem } from '../types';
 
 // Checked against each project's docs, September 2026 (sources in the avm
 // README). "Not documented" = we couldn't find it, not confirmed absent.
@@ -56,8 +56,8 @@ export const COMPARISONS: ComparisonItem[] = [
     avm: '.avm.lock for Node/Java/Python; exact versions, archive SHA-256 and frozen installs',
     asdf: 'No',
     vfox: 'Not documented',
-    mise: 'mise.lock (opt-in)',
-    proto: '.protolock (unstable)'
+    mise: 'mise.lock (mise lock / mise install --locked; checksums & provenance)',
+    proto: '.protolock (opt-in; --immutable-lockfile)'
   },
   {
     feature: 'Tasks',
@@ -77,19 +77,97 @@ export const COMPARISONS: ComparisonItem[] = [
   },
   {
     feature: 'Plugin subcommands',
-    avm: 'Yes (e.g. avm android avd)',
+    avm: 'Yes (e.g. avm android avd create/start)',
     asdf: 'Yes',
     vfox: 'No',
     mise: 'Not documented',
     proto: 'Not documented'
   },
   {
+    feature: 'Android SDK & AVD',
+    avm: 'First-party plugin (SDK, system images, AVD lifecycle)',
+    asdf: 'Community plugins',
+    vfox: 'No',
+    mise: 'SDK via third-party backends',
+    proto: 'No'
+  },
+  {
     feature: 'Global npm packages across switches',
-    avm: 'Built in',
+    avm: 'Built in (global fallback)',
     asdf: 'Per plugin (default-packages file)',
     vfox: 'Not documented',
     mise: 'Default-packages file (deprecated)',
     proto: 'Shared globals dir'
+  }
+];
+
+/**
+ * Comparison against the common single-purpose tool stack (nvm/fnm, Volta, SDKMAN, pyenv + direnv).
+ */
+export const STACK_COMPARISONS: StackComparisonItem[] = [
+  {
+    feature: 'Runtimes covered',
+    avm: 'Node.js, Java, Python, Android SDK + asdf plugins',
+    nvmFnm: 'Node.js only',
+    volta: 'Node.js, npm, pnpm, Yarn',
+    sdkman: 'JVM ecosystem (Java, Gradle, Maven, Kotlin…)',
+    pyenvDirenv: 'Python only (pyenv) + env loading (direnv)'
+  },
+  {
+    feature: 'Existing version files',
+    avm: '.nvmrc, .node-version, .python-version, .java-version, .sdkmanrc, .tool-versions, package.json',
+    nvmFnm: '.nvmrc (fnm also .node-version)',
+    volta: 'package.json (volta block)',
+    sdkman: '.sdkmanrc',
+    pyenvDirenv: '.python-version, .envrc'
+  },
+  {
+    feature: 'Project env vars & profiles',
+    avm: 'Built in (.avm.json, AVM_ENV profiles, auto-restore)',
+    nvmFnm: 'No',
+    volta: 'No',
+    sdkman: 'JAVA_HOME / SDK paths only',
+    pyenvDirenv: 'Built in via direnv (.envrc)'
+  },
+  {
+    feature: 'Project aliases & scripts',
+    avm: 'Built in (avm <alias>, package.json scripts, TUI picker)',
+    nvmFnm: 'No',
+    volta: 'No',
+    sdkman: 'No',
+    pyenvDirenv: 'Shell functions in .envrc'
+  },
+  {
+    feature: 'Global npm packages across switches',
+    avm: 'Built in (global fallback)',
+    nvmFnm: 'Reinstall per Node version',
+    volta: 'Built in (pinned per tool)',
+    sdkman: 'N/A',
+    pyenvDirenv: 'N/A'
+  },
+  {
+    feature: 'Config trust for cloned repos',
+    avm: 'avm trust (hash-pinned; edits re-block)',
+    nvmFnm: 'N/A',
+    volta: 'N/A',
+    sdkman: 'Opt-in auto-env',
+    pyenvDirenv: 'direnv allow'
+  },
+  {
+    feature: 'Windows support',
+    avm: 'Native .exe shims, PowerShell & cmd',
+    nvmFnm: 'fnm native; nvm needs separate nvm-windows',
+    volta: 'Native',
+    sdkman: 'WSL / Git Bash / Cygwin',
+    pyenvDirenv: 'Separate pyenv-win; direnv via WSL/Bash'
+  },
+  {
+    feature: 'Frozen CI lockfile',
+    avm: '.avm.lock with per-platform SHA-256 + GitHub Action',
+    nvmFnm: 'No',
+    volta: 'No (pins in package.json)',
+    sdkman: 'No',
+    pyenvDirenv: 'No'
   }
 ];
 

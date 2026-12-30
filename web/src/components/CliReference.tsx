@@ -1,6 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Layers, Search, Copy } from 'lucide-react';
 import { CLI_COMMANDS } from '../data/cliReference';
+
+/**
+ * Produces a stable HTML anchor id for a CLI command (used for deep-linking from Cmd+K search).
+ */
+export const commandAnchor = (command: string): string =>
+  `cmd-${command
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')}`;
 
 interface CliReferenceProps {
   onCopy: (text: string) => void;
@@ -9,6 +18,17 @@ interface CliReferenceProps {
 export const CliReference: React.FC<CliReferenceProps> = ({ onCopy }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+  // Scroll to anchored command when navigated via /docs/manage/commands#cmd-...
+  useEffect(() => {
+    const scrollToHash = () => {
+      const id = window.location.hash.replace(/^#/, '');
+      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    scrollToHash();
+    window.addEventListener('hashchange', scrollToHash);
+    return () => window.removeEventListener('hashchange', scrollToHash);
+  }, []);
 
   const categories = ['All', 'Core', 'Aliases', 'Plugins', 'Versions', 'Shims', 'Env'];
 
@@ -77,10 +97,11 @@ export const CliReference: React.FC<CliReferenceProps> = ({ onCopy }) => {
         {filteredCommands.length === 0 && <p role="status" className="text-secondary py-6">No matching commands. Try another search or category.</p>}
         {/* Command List */}
         <div className="space-y-4">
-          {filteredCommands.map((item, idx) => (
+          {filteredCommands.map((item) => (
             <div
-              key={idx}
-              className="group rounded-lg bg-surface/60 border border-line hover:border-line p-4 sm:p-5 transition-all"
+              key={item.command}
+              id={commandAnchor(item.command)}
+              className="glass scroll-mt-24 group hover:border-line p-4 sm:p-5 transition-all"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -131,7 +152,7 @@ export const CliReference: React.FC<CliReferenceProps> = ({ onCopy }) => {
         </div>
 
         {/* Group summary reminder */}
-        <div className="mt-8 p-4 rounded-lg bg-surface/40 border border-line text-center text-xs text-secondary font-mono">
+        <div className="glass mt-8 p-4 text-center text-xs text-secondary font-mono">
           Tip: run <code className="text-accent">avm --help</code> or <code className="text-accent">avm &lt;command&gt; --help</code>. Use <code className="text-accent">avm --env ci &lt;command&gt;</code> to select profiles for one invocation.
         </div>
 

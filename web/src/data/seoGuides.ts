@@ -10,19 +10,19 @@ export interface SeoGuide extends FeatureGuide {
 export const SEO_GUIDES: SeoGuide[] = [
   {
     slug: 'nvm-alternative',
-    title: 'An nvm alternative for Node.js, Java and Android',
-    description: 'Looking for an nvm alternative? AVM reads your .nvmrc, switches Node.js per project, and also manages Java and the Android SDK from one tool.',
-    intro: 'nvm manages Node.js and nothing else. If your projects also need a JDK or the Android SDK, or you want versions to follow the project directory without extra scripts, AVM covers all three and reads the version files you already have.',
+    title: 'An nvm alternative for Node.js, Java, Python and Android',
+    description: 'Looking for an nvm alternative? AVM reads your .nvmrc, switches Node.js per project, and also manages Java, Python and the Android SDK from one tool.',
+    intro: 'nvm manages Node.js and nothing else. If your projects also need Python, a JDK, or the Android SDK—or you want versions, env vars, and aliases to follow the project directory—AVM covers all of them and reads the version files you already have.',
     related: [
       { label: 'Version files reference', to: '/docs/manage/version-files' },
       { label: 'Compare AVM with asdf, mise and others', to: '/docs/manage/comparison' },
       { label: 'Switch Node.js versions per project', to: '/guides/switch-node-versions-per-project' },
     ],
     sections: [
-      { title: 'Why people move away from nvm', paragraphs: ['nvm is a shell script focused on Node.js. Java and the Android SDK need separate tools, and each tool has its own install, switching and configuration habits.', 'AVM handles Node.js, Java (any JDK distribution), Python (CPython) and the Android SDK through plugins with one command style, one project file (.avm.json) and one lockfile format for Node.js, Java and Python.'] },
+      { title: 'Why people move away from nvm', paragraphs: ['nvm is a shell script focused on Node.js. Java, Python, and the Android SDK need separate tools, and each tool has its own install, switching and configuration habits.', 'AVM handles Node.js, Java (any JDK distribution), Python (CPython) and the Android SDK through plugins with one command style, one project file (.avm.json) and one lockfile format for Node.js, Java and Python.'] },
       { title: 'Keep your .nvmrc', paragraphs: ['You do not need to rewrite anything. AVM reads .nvmrc, .node-version and package.json (volta.node, or the engines.node range) by default, searching upward from the current directory. Partial specs such as 20 or lts/* resolve to the newest installed match.', 'Run avm which to see which file decided the version.'], code: '$ avm which node\ntool \'node\': 20.11.1 (from ./.nvmrc)' },
       { title: 'Install and switch', paragraphs: ['Install AVM, add the shell hook, add the Node.js plugin and install a version. avm node use pins it in the project; add --global to set your machine default.'], code: 'echo \'eval "$(avm shell-init)"\' >> ~/.zshrc\nsource ~/.zshrc\navm plugin install node\navm node install 22\navm node use 22' },
-      { title: 'What you gain over nvm', paragraphs: ['One tool for Node.js, Java and the Android SDK. Checksum-verified downloads. A committed .avm.lock with exact versions and archive SHA-256 for Node.js and Java, enforced in CI with avm -p install --frozen. Native Windows support with PowerShell integration.', 'Project aliases and environment variables live next to the versions in .avm.json, and cloned projects stay inactive until you run avm trust.'] },
+      { title: 'What you gain over nvm', paragraphs: ['One tool for Node.js, Java, Python and the Android SDK. Checksum-verified downloads. A committed .avm.lock with exact versions and archive SHA-256 for Node.js, Java and Python, enforced in CI with avm -p install --frozen. Native Windows support with PowerShell integration.', 'Project aliases and environment variables live next to the versions in .avm.json, and cloned projects stay inactive until you run avm trust.'] },
       { title: 'What to know before switching', paragraphs: ['AVM keeps its own installs under ~/.avm, separate from nvm, so install the versions you need again with avm node install. If a pinned version is not installed, AVM falls back to the system binary with a warning instead of failing.', 'Android and legacy asdf plugins support ordinary installs only, not lockfiles.'] },
     ],
   },

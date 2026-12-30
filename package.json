@@ -39,12 +39,16 @@
   ],
   "keywords": [
     "avm",
+    "version-manager",
     "alias",
     "cli",
     "command",
     "wrapper",
-    "asdf",
-    "nvm"
+    "node",
+    "java",
+    "python",
+    "android",
+    "rust"
   ],
   "engines": {
     "node": ">=14.0.0"

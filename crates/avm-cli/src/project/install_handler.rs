@@ -21,6 +21,20 @@ fn unlocked_state() -> Result<ResolvedConfig> {
     crate::resolver::load_unlocked(&std::env::current_dir()?, &home_dir()?, HashMap::new())
 }
 
+/// Returns the installed provider for `tool`, auto-installing a first-party marketplace plugin
+/// when `frozen` is false and the plugin is not yet installed.
+fn ensure_provider_installed(tool: &str, frozen: bool) -> Result<Box<dyn ToolProvider>> {
+    if let Some(provider) = PluginRegistry::new()?.provider(tool) {
+        return Ok(provider);
+    }
+    // Frozen CI installs must not silently fetch unpinned plugins; unlocked installs auto-fetch first-party plugins.
+    if !frozen {
+        // `Ok(false)` (non-marketplace tool) is fine: `provider_by_name` below reports the unknown tool.
+        crate::plugins::install_marketplace_plugin(tool)?;
+    }
+    provider_by_name(tool)
+}
+
 /// Records the plugin's name, version and executable checksum for `platform`, as stored in the lockfile.
 fn plugin_pin(process: &runtime::PluginProcess, platform: &str) -> Result<PluginPin> {
     let manifest = process.manifest()?;
@@ -147,9 +161,19 @@ fn lock_root(cwd: &Path, home: &Path) -> Result<PathBuf> {
     Ok(cwd.to_path_buf())
 }
 
-/// `avm install`: installs the tools in `.avm.lock`, locking first when allowed.
+/// `avm install`: installs the tools in `.avm.lock` (plus global pins when unlocked), locking first when allowed.
 /// With `frozen`, errors rather than creating or changing the lockfile.
 pub fn cmd_install(frozen: bool) -> Result<()> {
+    install_tools(frozen, true)
+}
+
+/// Installs only project-scoped tools (excluding global pins); used by `avm init`.
+pub fn cmd_install_project_only() -> Result<()> {
+    install_tools(false, false)
+}
+
+/// Shared install implementation for `avm install` and `avm init`.
+fn install_tools(frozen: bool, include_global: bool) -> Result<()> {
     let cwd = std::env::current_dir()?;
     let cfg = unlocked_state()?;
     let project_tools = !lockfile::requested_tools(&cfg).is_empty();
@@ -179,7 +203,7 @@ pub fn cmd_install(frozen: bool) -> Result<()> {
     let platform = host_platform()?;
     let mut plan = Vec::new();
     let mut requested = lockfile::requested_tools(&cfg);
-    if lock.is_none() {
+    if include_global && lock.is_none() {
         for (tool, spec) in &cfg.global_tool_specs {
             requested
                 .entry(tool.clone())
@@ -189,7 +213,7 @@ pub fn cmd_install(frozen: bool) -> Result<()> {
     // Validate the whole plan before downloading or installing any tool.
     for (tool, requested) in requested {
         lockfile::validate_tool(&tool)?;
-        let provider = provider_by_name(&tool)?;
+        let provider = ensure_provider_installed(&tool, frozen)?;
         let (version, asset) = if let Some(lock) = &lock {
             let entry = lock
                 .tools

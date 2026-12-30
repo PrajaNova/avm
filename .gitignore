@@ -31,3 +31,8 @@ node_modules/
 npm-debug.log*
 
 target/
+.avm.local.json
+
+# Local avm dev config (personal aliases)
+/.avm.json
+/.avm.json.lock

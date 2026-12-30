@@ -5,13 +5,13 @@ import { Footer } from './components/Footer';
 import { CopyProvider } from './components/CopyContext';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { isRouteErrorResponse, useRouteError } from 'react-router';
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-500.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource/ibm-plex-sans/latin-700.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource/ibm-plex-mono/latin-600.css';
+import '@fontsource/plus-jakarta-sans/latin-400.css';
+import '@fontsource/plus-jakarta-sans/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-600.css';
+import '@fontsource/plus-jakarta-sans/latin-700.css';
+import '@fontsource/geist-mono/latin-400.css';
+import '@fontsource/geist-mono/latin-500.css';
+import '@fontsource/geist-mono/latin-600.css';
 import './index.css';
 
 export const links = () => [
@@ -28,14 +28,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#FAFAF9" />
+        <meta name="theme-color" content="#F3F6FF" />
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <Meta />
         <Links />
       </head>
       <body className="bg-page text-ink min-h-screen selection:bg-accent/30 selection:text-accent">
         <CopyProvider>
-          <div className="min-h-screen bg-page text-ink flex flex-col antialiased">
+          <div className="blobs" aria-hidden="true" />
+          <div className="min-h-screen text-ink flex flex-col antialiased">
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />

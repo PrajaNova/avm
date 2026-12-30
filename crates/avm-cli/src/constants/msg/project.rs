@@ -6,6 +6,8 @@ pub const INIT_EXISTS: &str = "{file} already exists";
 pub const INIT_READ_GITIGNORE: &str = "read .gitignore";
 pub const INIT_UPDATE_GITIGNORE: &str = "update .gitignore";
 pub const INIT_CREATED: &str = "Created {file} in current directory";
+pub const INIT_INSTALL_FAILED: &str =
+    "Created {file}, but auto-install failed ({error}). Run `avm install` to retry.";
 
 pub const LOCK_NOTHING: &str = "Nothing to lock. Add a tool first: avm node use 20";
 pub const LOCK_LEGACY_PLUGIN: &str = "{tool} requires a native plugin with lockfile support; legacy asdf plugins can use `avm -p install` without a lockfile";

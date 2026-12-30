@@ -44,6 +44,7 @@ pub fn groups_for(tool: &str) -> Option<avm_plugin_sdk::Groups> {
         .protocol_provider(tool)?
         .groups()
 }
+pub(crate) use registry_service::install_marketplace_plugin;
 use registry_service::*;
 pub use route::{is_installed_plugin, route, Route};
 use timeout::*;
